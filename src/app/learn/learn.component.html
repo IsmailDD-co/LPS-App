@@ -1,0 +1,11 @@
+<h2> Ögrenme Listesi</h2>
+<div class="topic-list">
+@for (topic of topics; track topic.id) {
+    <div class="card">
+       <h3>{{ topic.title }}</h3>
+       <p>{{ topic.status }}</p>
+    </div>
+} @empty {
+    <p>Henüz konu eklenmemiş.</p>
+}    
+</div>
