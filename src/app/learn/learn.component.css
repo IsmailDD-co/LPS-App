@@ -1,0 +1,59 @@
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+.question-card {
+    background: white;
+    border-left: 5px solid #2c3e50;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+
+}
+
+.badge {
+  background: #3498db;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.question-text {
+  font-size: 1.2rem;
+  margin: 15px 0;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: #f8f9fa;
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #dee2e6;
+  transition: transform 0.2s;
+}
+
+li:hover {
+  transform: translateX(5px);
+  background: #e9ecef;
+}
+
+.answer-box {
+  margin-top: 15px;
+  padding: 10px;
+  background: #d4edda;
+  color: #155724;
+  border-radius: 4px;
+  font-weight: bold;
+  display: inline-block;
+}

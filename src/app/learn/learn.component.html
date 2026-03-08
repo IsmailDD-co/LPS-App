@@ -1,11 +1,35 @@
-<h2> Ögrenme Listesi</h2>
-<div class="topic-list">
-@for (topic of topics; track topic.id) {
-    <div class="card">
-       <h3>{{ topic.title }}</h3>
-       <p>{{ topic.status }}</p>
+
+  <h1>LPC Lern-Simulator</h1>
+  <p>Hier kannst du die Linux-Fragen Schritt für Schritt lernen.</p>
+  <hr>
+
+  @for (q of questions; track q.id) {
+    <div class="card question-card">
+      <span class="badge">Frage #{{ q.id }}</span>
+      <p class="question-text">{{ q.text }}</p>
+      
+      @if (q.options) {
+        <ul>
+          @for (opt of q.options; track opt) {
+            <li>{{ opt }}</li>
+          }
+        </ul>
+      }
+
+      <div style="margin-top: 15px;">
+        <button (click)="toggleAnswer(q.id)" class="btn-show">
+          {{ visibleAnswers.has(q.id) ? 'Antwort ausblenden' : 'Antwort anzeigen' }}
+        </button>
+      </div>
+
+      @if (visibleAnswers.has(q.id)) {
+        <div class="answer-box">
+          ✅ <strong>Korrekte Antwort:</strong> {{ q.answer }}
+          <p class="explanation">
+            <em>Erklärung: {{ q.explanation }}</em>
+          </p>
+        </div>
+      }
     </div>
-} @empty {
-    <p>Henüz konu eklenmemiş.</p>
-}    
+  }
 </div>

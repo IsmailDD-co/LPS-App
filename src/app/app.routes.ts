@@ -6,5 +6,6 @@ import { LearnComponent } from './learn/learn.component';
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
-  { path: 'scores', component: ScoreComponent }
+  { path: 'scores', component: ScoreComponent },
+  { path: 'learn', component: LearnComponent }
 ];
