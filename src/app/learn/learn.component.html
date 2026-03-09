@@ -1,35 +1,76 @@
-
-  <h1>LPC Lern-Simulator</h1>
-  <p>Hier kannst du die Linux-Fragen Schritt für Schritt lernen.</p>
-  <hr>
-
-  @for (q of questions; track q.id) {
-    <div class="card question-card">
-      <span class="badge">Frage #{{ q.id }}</span>
-      <p class="question-text">{{ q.text }}</p>
-      
-      @if (q.options) {
-        <ul>
-          @for (opt of q.options; track opt) {
-            <li>{{ opt }}</li>
-          }
-        </ul>
-      }
-
-      <div style="margin-top: 15px;">
-        <button (click)="toggleAnswer(q.id)" class="btn-show">
-          {{ visibleAnswers.has(q.id) ? 'Antwort ausblenden' : 'Antwort anzeigen' }}
-        </button>
-      </div>
-
-      @if (visibleAnswers.has(q.id)) {
-        <div class="answer-box">
-          ✅ <strong>Korrekte Antwort:</strong> {{ q.answer }}
-          <p class="explanation">
-            <em>Erklärung: {{ q.explanation }}</em>
-          </p>
+<div class="container">
+  
+  @if (!started) {
+    <div class="setup-area">
+      <h1 class="title">📖 Lernmodus</h1>
+      <div class="card-grid">
+        <div class="menu-card" (click)="start()">
+          <span class="icon">📋</span>
+          <div class="info">
+            <h3>Alle Fragen</h3>
+            <p>{{ totalCount }} Aufgaben</p>
+          </div>
         </div>
-      }
+
+        <div class="menu-card" (click)="start('single-choice')">
+          <span class="icon">🔘</span>
+          <div class="info">
+            <h3>Single Choice</h3>
+            <p>{{ scCount }} Aufgaben</p>
+          </div>
+        </div>
+
+        <div class="menu-card" (click)="start('multiple-choice')">
+          <span class="icon">☑️</span>
+          <div class="info">
+            <h3>Multiple Choice</h3>
+            <p>{{ mcCount }} Aufgaben</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (started && currentQuestion) {
+    <div class="question-view">
+      <button class="btn-exit" (click)="started = false">← Beenden</button>
+
+      <div class="question-card">
+        <span class="type-badge">{{ currentQuestion.type }}</span>
+        <h2 class="q-text">{{ currentQuestion.text }}</h2>
+
+        <div class="options-list">
+          @for (opt of currentQuestion.options; track opt.label) {
+            <div class="option-item" 
+                 (click)="onSelectOption(opt.label)"
+                 [class.selected]="isOptionSelected(opt.label)"
+                 [class.correct]="showAnswers && isCorrect(opt.label)"
+                 [class.wrong]="showAnswers && isOptionSelected(opt.label) && !isCorrect(opt.label)">
+              <span class="opt-label">{{ opt.label }}</span>
+              <span class="opt-text">{{ opt.text }}</span>
+            </div>
+          }
+        </div>
+
+        <div class="actions">
+          <button class="btn-reveal" (click)="showAnswers = !showAnswers">
+            {{ showAnswers ? 'Antworten verbergen' : 'Antworten anzeigen' }}
+          </button>
+        </div>
+
+        @if (showAnswers) {
+          <div class="explanation-box fade-in">
+            <h4>💡 Erklärung</h4>
+            <p>{{ currentQuestion.explanation }}</p>
+          </div>
+        }
+
+        <div class="navigation">
+          <button class="nav-btn" (click)="prev()" [disabled]="currentIndex === 0">◀</button>
+          <span class="counter">{{ currentIndex + 1 }} / {{ sessionQuestions.length }}</span>
+          <button class="nav-btn" (click)="next()" [disabled]="currentIndex === sessionQuestions.length - 1">▶</button>
+        </div>
+      </div>
     </div>
   }
 </div>
