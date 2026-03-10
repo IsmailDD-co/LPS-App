@@ -1,16 +1,18 @@
+// Desteklenen soru tipleri
 export type QuestionType = 'single-choice' | 'multiple-choice' | 'fill-in';
 
-export interface Option {
-  label: string; 
-  text: string;  
+// Seçenek (sadece SC ve MC için kullanılır)
+export interface QuestionOption {
+  label: string; // "A", "B", "C" ...
+  text: string;  // seçenek metni
 }
 
 export interface Question {
   id: number;
   type: QuestionType;
-  text: string;
-  options?: Option[]; // Seçenekli sorularda var
-  correctAnswers?: string[]; // Birden fazla doğru cevaba sahip sorular için
-  alternativeAnswers?: string[];
-  explanation: string;
+  text: string;                    // soru metni
+  options?: QuestionOption[];      // SC ve MC için seçenekler
+  correctAnswers?: string[];       // SC/MC: ["A"] veya ["A","C"]
+  correctInput?: string;           // Fill-in: beklenen cevap metni
+  explanation: string;             // açıklama (Lernmodus için)
 }

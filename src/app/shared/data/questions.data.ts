@@ -1,514 +1,1609 @@
 import { Question } from '../models/question.model';
+
+// LPI-2019-1-101d – 120 Fragen (automatisch geparst)
+// Single Choice: 1 richtige Antwort | Multiple Choice: mehrere | Fill-in: Texteingabe
 export const QUESTIONS_PART1: Question[] = [
-    {
-        id: 1, type: 'single-choice',
-        text: 'Which type of file system is created by mkfs when it is executed with the block device name only and without any additional parameters?',
-        options: [
-            { label: 'A', text: 'XFS' }, { label: 'B', text: 'VFAT' }, { label: 'C', text: 'ext2' }, { label: 'D', text: 'ext3' }, { label: 'E', text: 'ext4' }
-        ],
-        correctAnswers: ['C'], explanation: 'correct answer: C'
-    },
-    {
-        id: 2, type: 'single-choice',
-        text: 'Which umask value ensures that new directories can be read, written and listed by their owning user, read and listed by their owning group and are not accessible at all for everyone else?',
-        options: [
-            { label: 'A', text: '0750' }, { label: 'B', text: '0027' }, { label: 'C', text: '0036' }, { label: 'D', text: '7640' }, { label: 'E', text: '0029' }
-        ],
-        correctAnswers: ['B'], explanation: 'correct answer: B'
-    },
-    {
-        id: 3, type: 'single-choice',
-        text: 'Which of the following commands changes the number of days before the ext3 filesystem on /dev/sda1 has to run through a full filesystem check while booting?',
-        options: [
-            { label: 'A', text: 'tune2fs -d 200 /dev/sda1' }, { label: 'B', text: 'tune2fs -i 200 /dev/sda1' }, { label: 'C', text: 'tune2fs -c 200 /dev/sda1' }, { label: 'D', text: 'tune2fs -n 200 /dev/sda1' }, { label: 'E', text: 'tune2fs --days 200 /dev/sda1' }
-        ],
-        correctAnswers: ['B'], explanation: 'correct answer: B'
-    },
-    {
-        id: 4, type: 'single-choice',
-        text: 'Which is the default percentage of reserved space for the root user on new ext4 filesystems?',
-        options: [
-            { label: 'A', text: '10%' }, { label: 'B', text: '3%' }, { label: 'C', text: '15%' }, { label: 'D', text: '0%' }, { label: 'E', text: '5%' }
-        ],
-        correctAnswers: ['E'], explanation: 'correct answer: E'
-    },
-    {
-        id: 5, type: 'single-choice',
-        text: 'Which of the following is true when a file system, which is neither listed in /etc/fstab nor known to system, is mounted manually?',
-        options: [
-            { label: 'A', text: 'systemd ignores any manual mounts which are not done using the systemctl mount command' },
-            { label: 'B', text: 'The command systemctl mountsync can be used to create a mount unit based on the existing mount' },
-            { label: 'C', text: 'systemd automatically generates a mount unit and monitors the mount point without changing it' },
-            { label: 'D', text: 'Unless a systemd mount unit is created, systemd unmounts the file system after a short period of time' },
-            { label: 'E', text: 'systemctl unmount must be used to remove the mount because system opens a file descriptor on the mount point' }
-        ],
-        correctAnswers: ['C'], explanation: 'correct answer: C'
-    },
-    {
-        id: 6, type: 'fill-in',
-        text: 'Which program updates the database that is used by the locate command? (Specify ONLY the command without any path or parameters).',
-        correctAnswers: ['updatedb'], explanation: 'correct answer: updatedb'
-    },
-    {
-        id: 7, type: 'single-choice',
-        text: 'What does the command mount --bind do?',
-        options: [
-            { label: 'A', text: 'It makes the contents of one directory available in another directory' },
-            { label: 'B', text: 'It mounts all available filesystems to the current directory' },
-            { label: 'C', text: 'It mounts all user mountable filesystems to the user\'s home directory' },
-            { label: 'D', text: 'It mounts all file systems listed in /etc/fstab which have the option userbind set' },
-            { label: 'E', text: 'It permanently mounts a regular file to a directory' }
-        ],
-        correctAnswers: ['A'], explanation: 'correct answer: A'
-    },
-    {
-        id: 8, type: 'single-choice',
-        text: 'Consider the following output from the command ls -i:\n 525385 a.txt\nHow would a new file named c.txt be created with the same inode number as a.txt (Inode 525385)?',
-        options: [
-            { label: 'A', text: 'ln -h a.txt c.txt' }, { label: 'B', text: 'ln c.txt a.txt' }, { label: 'C', text: 'ln a.txt c.txt' }, { label: 'D', text: 'ln -f c.txt a.txt' }, { label: 'E', text: 'ln -i 525385 c.txt' }
-        ],
-        correctAnswers: ['C'], explanation: 'correct answer: C'
-    },
-    {
-        id: 9, type: 'multiple-choice',
-        text: 'Consider the following directory:\n drwxrwxr-x 2 root sales 4096 Jan 1 15:21 sales\nWhich command ensures new files created within the directory sales are owned by the group sales? (Choose two.)',
-        options: [
-            { label: 'A', text: 'chmod g+s sales' }, { label: 'B', text: 'setpol -R newgroup=sales sales' }, { label: 'C', text: 'chgrp -p sales sales' }, { label: 'D', text: 'chown --persistent *.sales sales' }, { label: 'E', text: 'chmod 2775 sales' }
-        ],
-        correctAnswers: ['A', 'E'], explanation: 'correct answer: A E'
-    },
-    {
-        id: 10, type: 'multiple-choice',
-        text: 'In order to display all currently mounted filesystems, which of the following commands could be used? (Choose two.)',
-        options: [
-            { label: 'A', text: 'cat /proc/self/mounts' }, { label: 'B', text: 'free' }, { label: 'C', text: 'lsmounts' }, { label: 'D', text: 'mount' }, { label: 'E', text: 'cat /proc/filesystems' }
-        ],
-        correctAnswers: ['A', 'D'], explanation: 'correct answer: A D'
-    },
-    {
-        id: 11, type: 'fill-in',
-        text: 'Which command displays the current disk space usage for all mounted file systems? (Specify ONLY the command without any path or parameters.)',
-        correctAnswers: ['df'], explanation: 'correct answer: df'
-    },
-    {
-        id: 12, type: 'single-choice',
-        text: 'Which chown command changes the ownership to dave and the group to staff on a file named data.txt?',
-        options: [
-            { label: 'A', text: 'chown dave/staff data.txt' }, { label: 'B', text: 'chown -u dave -g staff data.txt' }, { label: 'C', text: 'chown --user dave --group staff data.txt' }, { label: 'D', text: 'chown dave+staff data.txt' }, { label: 'E', text: 'chown dave:staff data.txt' }
-        ],
-        correctAnswers: ['E'], explanation: 'correct answer: E'
-    },
-    {
-        id: 13, type: 'single-choice',
-        text: 'When considering the use of hard links, what are valid reasons not to use hard links?',
-        options: [
-            { label: 'A', text: 'Hard links are not available on all Linux systems because traditional filesystems, such as ext4, do not support them' },
-            { label: 'B', text: 'Each hard link has individual ownership, permissions and ACLs which can lead to unintended disclosure of file content' },
-            { label: 'C', text: 'Hard links are specific to one filesystem and cannot point to files on another filesystem' },
-            { label: 'D', text: 'If users other than root should be able to create hard links, suln has to be installed and configured' },
-            { label: 'E', text: 'When a hard linked file is changed, a copy of the file is created and consumes additional space' }
-        ],
-        correctAnswers: ['C'], explanation: 'correct answer: C'
-    },
-    {
-        id: 14, type: 'single-choice',
-        text: 'In compliance with the FHS, in which of the directories are man pages found?',
-        options: [
-            { label: 'A', text: '/opt/man/' }, { label: 'B', text: '/usr/doc/' }, { label: 'C', text: '/usr/share/man/' }, { label: 'D', text: '/var/pkg/man' }, { label: 'E', text: '/var/man/' }
-        ],
-        correctAnswers: ['C'], explanation: 'correct answer: C'
-    },
-    {
-        id: 15, type: 'fill-in',
-        text: 'Which file in the /proc filesystem lists parameters passed from the bootloader to the kernel? (Specify the file name only without any path.)',
-        correctAnswers: ['cmdline'], explanation: 'correct answer: cmdline', alternativeAnswers: ['/proc/cmdline']
-    },
-    {
-        id: 16, type: 'single-choice',
-        text: 'What is the process ID number of the init process on a System V init based system?',
-        options: [
-            { label: 'A', text: '-1' }, { label: 'B', text: '0' }, { label: 'C', text: '1' }, { label: 'D', text: 'It is different with each reboot' }, { label: 'E', text: 'It is set to the current run level' }
-        ],
-        correctAnswers: ['C'], explanation: 'correct answer: C'
-    },
-    {
-        id: 17, type: 'single-choice',
-        text: 'Which daemon handles power management events on a Linux system?',
-        options: [
-            { label: 'A', text: 'acpid' }, { label: 'B', text: 'batteryd' }, { label: 'C', text: 'pwrmgntd' }, { label: 'D', text: 'psd' }, { label: 'E', text: 'inetd' }
-        ],
-        correctAnswers: ['A'], explanation: 'correct answer: A'
-    },
-    {
-        id: 18, type: 'multiple-choice',
-        text: 'Which of the following statements are true about the boot sequence of a PC using a BIOS? (Choose two.)',
-        options: [
-            { label: 'A', text: 'Some parts of the boot process can be configured from the BIOS' },
-            { label: 'B', text: 'Linux does not require the assistance of the BIOS to boot a computer' },
-            { label: 'C', text: 'The BIOS boot process starts only if secondary storage, such as the hard disk, is functional' },
-            { label: 'D', text: 'The BIOS initiates the boot process after turning the computer on' },
-            { label: 'E', text: 'The BIOS is started by loading hardware drivers from secondary storage, such as the hard disk' }
-        ],
-        correctAnswers: ['A', 'D'], explanation: 'correct answer: A D'
-    },
-    {
-        id: 19, type: 'multiple-choice',
-        text: 'What is true regarding UEFI firmware? (Choose two.)',
-        options: [
-            { label: 'A', text: 'It can read and interpret partition tables' },
-            { label: 'B', text: 'It can use and read certain file systems' },
-            { label: 'C', text: 'It stores its entire configuration on the /boot/ partition' },
-            { label: 'D', text: 'It is stored in a special area within the GPT metadata' },
-            { label: 'E', text: 'It is loaded from a fixed boot disk position' }
-        ],
-        correctAnswers: ['A', 'B'], explanation: 'correct answer: A B'
-    },
-    {
-        id: 20, type: 'single-choice',
-        text: 'A faulty kernel module is causing issues with a network interface card. Which of the following actions ensures that this module is not loaded automatically when the system boots?',
-        options: [
-            { label: 'A', text: 'Using lsmod --remove --autoclean without specifying the name of a specific module' },
-            { label: 'B', text: 'Using modinfo -k followed by the name of the offending module' },
-            { label: 'C', text: 'Using modprobe -r followed by the name of the offending module' },
-            { label: 'D', text: 'Adding a blacklist line including the name of the offending module to the file /etc/modprobe.d/blacklist.conf' },
-            { label: 'E', text: 'Deleting the kernel module\'s directory from the file system and recompiling the kernel, including its modules' }
-        ],
-        correctAnswers: ['D'], explanation: 'correct answer: D'
-    },
-    {
-        id: 21, type: 'multiple-choice',
-        text: 'When is the content of the kernel ring buffer reset? (Choose two.)',
-        options: [
-            { label: 'A', text: 'When the ring buffer is explicitly reset using the command dmesg --clear' },
-            { label: 'B', text: 'When the ring buffer is read using dmesg without any additional parameters' },
-            { label: 'C', text: 'When a configurable amount of time, 15 minutes by default, has passed' },
-            { label: 'D', text: 'When the kernel loads a previously unloaded kernel module' },
-            { label: 'E', text: 'When the system is shut down or rebooted' }
-        ],
-        correctAnswers: ['A', 'E'], explanation: 'correct answer: A E'
-    },
-    {
-        id: 22, type: 'single-choice',
-        text: 'What is the first program the Linux kernel starts at boot time when using System V init?',
-        options: [
-            { label: 'A', text: '/lib/init.so' }, { label: 'B', text: '/proc/sys/kernel/init' }, { label: 'C', text: '/etc/rc.d/rcinit' }, { label: 'D', text: '/sbin/init' }, { label: 'E', text: '/boot/init' }
-        ],
-        correctAnswers: ['D'], explanation: 'correct answer: D'
-    },
-    {
-        id: 23, type: 'single-choice',
-        text: 'A Debian package creates several files during its installation. Which of the following commands searches for packages owning the file /etc/debian_version?',
-        options: [
-            { label: 'A', text: 'apt-get search /etc/debian_version' }, { label: 'B', text: 'apt -r /etc/debian_version' }, { label: 'C', text: 'find /etc/debian_version -dpkg' }, { label: 'D', text: 'dpkg -S /etc/debian_version' }, { label: 'E', text: 'apt-file /etc/debian_version' }
-        ],
-        correctAnswers: ['D'], explanation: 'correct answer: D'
-    },
-    {
-        id: 24, type: 'single-choice',
-        text: 'What is contained on the EFI System Partition?',
-        options: [
-            { label: 'A', text: 'The Linux root file system' }, { label: 'B', text: 'The first stage boot loader' }, { label: 'C', text: 'The default swap space file' }, { label: 'D', text: 'The Linux default shell binaries' }, { label: 'E', text: 'The user home directories' }
-        ],
-        correctAnswers: ['B'], explanation: 'correct answer: B'
-    },
-    {
-        id: 25, type: 'multiple-choice',
-        text: 'Which of the following directories on a 64 bit Linux system typically contain shared libraries? (Choose two.)',
-        options: [
-            { label: 'A', text: '~/.lib64/' }, { label: 'B', text: '/usr/lib64/' }, { label: 'C', text: '/var/lib64/' }, { label: 'D', text: '/lib64/' }, { label: 'E', text: '/opt/lib64/' }
-        ],
-        correctAnswers: ['B', 'D'], explanation: 'correct answer: B D'
-    },
-    {
-        id: 26, type: 'multiple-choice',
-        text: 'Which of the following files exist in a standard GRUB 2 installation? (Choose two.)',
-        options: [
-            { label: 'A', text: '/boot/grub/stages/stage0' }, { label: 'B', text: '/boot/grub/i386-pc/lvm.mod' }, { label: 'C', text: '/boot/grub/fstab' }, { label: 'D', text: '/boot/grub/grub.cfg' }, { label: 'E', text: '/boot/grub/linux/vmlinuz' }
-        ],
-        correctAnswers: ['B', 'D'], explanation: 'correct answer: B D'
-    },
-    {
-        id: 27, type: 'single-choice',
-        text: 'Which of the following commands installs all packages with a name ending with the string foo?',
-        options: [
-            { label: 'A', text: 'zypper get "*foo"' }, { label: 'B', text: 'zypper update "foo?"' }, { label: 'C', text: 'zypper force "foo*"' }, { label: 'D', text: 'zypper install "*foo"' }, { label: 'E', text: 'zypper add ".*foo"' }
-        ],
-        correctAnswers: ['D'], explanation: 'correct answer: D'
-    },
-    {
-        id: 28, type: 'multiple-choice',
-        text: 'Which of the following properties of a Linux system should be changed when a virtual machine is cloned? (Choose two.)',
-        options: [
-            { label: 'A', text: 'The partitioning scheme' }, { label: 'B', text: 'The file system' }, { label: 'C', text: 'The D-Bus Machine ID' }, { label: 'D', text: 'The permissions of /root/' }, { label: 'E', text: 'The SSH host keys' }
-        ],
-        correctAnswers: ['C', 'E'], explanation: 'correct answer: C E'
-    },
-    {
-        id: 29, type: 'single-choice',
-        text: 'Which of the following commands installs GRUB 2 into the master boot record on the third hard disk?',
-        options: [
-            { label: 'A', text: 'grub2 install /dev/sdc' }, { label: 'B', text: 'grub-mkrescue /dev/sdc' }, { label: 'C', text: 'grub-mbrinstall /dev/sdc' }, { label: 'D', text: 'grub-setup /dev/sdc' }, { label: 'E', text: 'grub-install /dev/sdc' }
-        ],
-        correctAnswers: ['E'], explanation: 'correct answer: E'
-    },
-    {
-        id: 30, type: 'single-choice',
-        text: 'Which of the following partition types is used for Linux swap spaces when partitioning hard disk drives?',
-        options: [
-            { label: 'A', text: '7' }, { label: 'B', text: '82' }, { label: 'C', text: '83' }, { label: 'D', text: '8e' }, { label: 'E', text: 'fd' }
-        ],
-        correctAnswers: ['B'], explanation: 'correct answer: B'
-    },
-    {
-        id: 31, type: 'multiple-choice',
-        text: 'What is true regarding the configuration of yum? (Choose two.)',
-        options: [
-            { label: 'A', text: 'Changes to the repository configuration become active after running yum confupdate' },
-            { label: 'B', text: 'Changes to the yum configuration become active after restarting the yumd service' },
-            { label: 'C', text: 'The configuration of package repositories can be divided into multiple files' },
-            { label: 'D', text: 'Repository configurations can include variables such as $basearch or $releasever' },
-            { label: 'E', text: 'In case /etc/yum.repos.d/ contains files, /etc/yum.conf is ignored' }
-        ],
-        correctAnswers: ['C', 'D'], explanation: 'correct answer: C D'
-    },
-    {
-        id: 32, type: 'single-choice',
-        text: 'Which of the following apt-get subcommands installs the newest versions of all currently installed packages?',
-        options: [
-            { label: 'A', text: 'auto-update' }, { label: 'B', text: 'dist-upgrade' }, { label: 'C', text: 'full-upgrade' }, { label: 'D', text: 'install' }, { label: 'E', text: 'update' }
-        ],
-        correctAnswers: ['B'], explanation: 'correct answer: B'
-    },
-    {
-        id: 33, type: 'single-choice',
-        text: 'Which command uninstalls a package but keeps its configuration files in case the package is re-installed?',
-        options: [
-            { label: 'A', text: 'dpkg -s pkgname' }, { label: 'B', text: 'dpkg -L pkgname' }, { label: 'C', text: 'dpkg -P pkgname' }, { label: 'D', text: 'dpkg -v pkgname' }, { label: 'E', text: 'dpkg -r pkgname' }
-        ],
-        correctAnswers: ['E'], explanation: 'correct answer: E'
-    },
-    {
-        id: 34, type: 'single-choice',
-        text: 'Which of the following commands lists the dependencies of the RPM package file foo.rpm?',
-        options: [
-            { label: 'A', text: 'rpm -qpR foo.rpm' }, { label: 'B', text: 'rpm -dep foo' }, { label: 'C', text: 'rpm -ld foo.rpm' }, { label: 'D', text: 'rpm -R foo.rpm' }, { label: 'E', text: 'rpm -pD foo' }
-        ],
-        correctAnswers: ['A'], explanation: 'correct answer: A'
-    },
-    {
-        id: 35, type: 'single-choice',
-        text: 'What is the maximum niceness value that a regular user can assign to a process with the nice command when executing a new process?',
-        options: [
-            { label: 'A', text: '9' }, { label: 'B', text: '15' }, { label: 'C', text: '19' }, { label: 'D', text: '49' }, { label: 'E', text: '99' }
-        ],
-        correctAnswers: ['C'], explanation: 'correct answer: C'
-    },
-    {
-        id: 36, type: 'multiple-choice',
-        text: 'Which of the following commands list all files and directories within the /tmp/ directory and its subdirectories which are owned by the user root? (Choose two.)',
-        options: [
-            { label: 'A', text: 'find /tmp -user root -print' }, { label: 'B', text: 'find -path /tmp -uid root' }, { label: 'C', text: 'find /tmp -uid root -print' }, { label: 'D', text: 'find /tmp -user root' }, { label: 'E', text: 'find -path /tmp -user root -print' }
-        ],
-        correctAnswers: ['A', 'D'], explanation: 'correct answer: A D'
-    },
-    {
-        id: 37, type: 'multiple-choice',
-        text: 'Which of the following are valid stream redirection operators within Bash? (Choose two.)',
-        options: [
-            { label: 'A', text: '<' }, { label: 'B', text: '#>' }, { label: 'C', text: '%>' }, { label: 'D', text: '>>>' }, { label: 'E', text: '2>&1' }
-        ],
-        correctAnswers: ['A', 'E'], explanation: 'correct answer: A E'
-    },
-    {
-        id: 38, type: 'single-choice',
-        text: 'Which of the following vi commands deletes two lines, the current and the following line?',
-        options: [
-            { label: 'A', text: 'd2' }, { label: 'B', text: '2d' }, { label: 'C', text: '2dd' }, { label: 'D', text: 'dd2' }, { label: 'E', text: 'de12' }
-        ],
-        correctAnswers: ['C'], explanation: 'correct answer: C'
-    },
-    {
-        id: 39, type: 'single-choice',
-        text: 'The command dbmaint & was used to run dbmaint in the background. However, dbmaint is terminated after logging out of the system. Which alternative dbmaint invocation lets dbmaint continue to run, even when the user, running the program, logs out?',
-        options: [
-            { label: 'A', text: 'job -b dmaint' }, { label: 'B', text: 'dbmaint &>/dev/pts/null' }, { label: 'C', text: 'nohup dbmaint &' }, { label: 'D', text: 'bg dbmaint' }, { label: 'E', text: 'wait dbmaint' }
-        ],
-        correctAnswers: ['C'], explanation: 'correct answer: C'
-    },
-    {
-        id: 40, type: 'multiple-choice',
-        text: 'From a Bash shell, which of the following commands directly execute the instructions from the file /usr/local/bin/runme.sh without starting a subshell? (Choose two.)',
-        options: [
-            { label: 'A', text: 'source /usr/local/bin/runme.sh' }, { label: 'B', text: '/usr/local/bin/runme.sh' }, { label: 'C', text: '/bin/bash /usr/local/bin/runme.sh' }, { label: 'D', text: '. /usr/local/bin/runme.sh' }, { label: 'E', text: 'run /usr/local/bin/runme.sh' }
-        ],
-        correctAnswers: ['A', 'D'], explanation: 'correct answer: A D'
-    },
-    {
-        id: 41, type: 'fill-in',
-        text: 'Which program runs a command in specific intervals and refreshes the display of the program\'s output? (Specify ONLY the command without any path or parameters.)',
-        correctAnswers: ['watch'], explanation: 'correct answer: watch'
-    },
-    {
-        id: 42, type: 'single-choice',
-        text: 'Immediately after deleting 3 lines of text in vi and moving the cursor to a different line, which single character command will insert the deleted content below the current line?',
-        options: [
-            { label: 'A', text: 'i (lowercase)' }, { label: 'B', text: 'p (lowercase)' }, { label: 'C', text: 'P (uppercase)' }, { label: 'D', text: 'U (uppercase)' }, { label: 'E', text: 'u (lowercase)' }
-        ],
-        correctAnswers: ['B'], explanation: 'correct answer: B'
-    },
-    {
-        id: 43, type: 'single-choice',
-        text: 'Which of the following commands changes all CR-LF line breaks in the text file userlist.txt to Linux standard LF line breaks and stores the result in newlist.txt?',
-        options: [
-            { label: 'A', text: "tr -d '\\r' < userlist.txt > newlist.txt" },
-            { label: 'B', text: "tr -c '\\n\\r' '' <newlist.txt> userlist.txt" },
-            { label: 'C', text: "tr '\\r\\n' '' <userlist.txt> newlist.txt" },
-            { label: 'D', text: "tr '\\r' '\\n' userlist.txt newlist.txt" },
-            { label: 'E', text: "tr -s '/^M/^J/' userlist.txt newlist.txt" }
-        ],
-        correctAnswers: ['A'], explanation: 'correct answer: A'
-    },
-    {
-        id: 44, type: 'single-choice',
-        text: 'Given the following input stream:\n txt1.txt\n atxt.txt\n txtB.txt\nWhich of the following regular expressions turns this input stream into the following output stream?\n txt1.bak.txt\n atxt.bak.txt\n txtB.bak.txt',
-        options: [
-            { label: 'A', text: 's/^.txt/.bak/' }, { label: 'B', text: 's/txt/bak.txt/' }, { label: 'C', text: 's/txt$/bak.txt/' }, { label: 'D', text: 's/^txt$/.bak^/' }, { label: 'E', text: 's/[.txt]/.bak$1/' }
-        ],
-        correctAnswers: ['C'], explanation: 'correct answer: C'
-    },
-    {
-        id: 45, type: 'single-choice',
-        text: 'Which command must be entered before exiting vi to save the current file as filea.txt?',
-        options: [
-            { label: 'A', text: '%s filea.txt' }, { label: 'B', text: '%w filea.txt' }, { label: 'C', text: ':save filea.txt' }, { label: 'D', text: ':w filea.txt' }, { label: 'E', text: ':s filea.txt' }
-        ],
-        correctAnswers: ['D'], explanation: 'correct answer: D'
-    },
-    {
-        id: 46, type: 'single-choice',
-        text: 'Which of the following signals is sent to a process when the key combination Ctrl+C is pressed on the keyboard?',
-        options: [
-            { label: 'A', text: 'SIGTERM' }, { label: 'B', text: 'SIGCONT' }, { label: 'C', text: 'SIGSTOP' }, { label: 'D', text: 'SIGKILL' }, { label: 'E', text: 'SIGINT' }
-        ],
-        correctAnswers: ['E'], explanation: 'correct answer: E'
-    },
-    {
-        id: 47, type: 'single-choice',
-        text: 'Which of the following commands displays the output of the foo command on the screen and also writes it to a file called /tmp/foodata?',
-        options: [
-            { label: 'A', text: 'foo | less /tmp/foodata' }, { label: 'B', text: 'foo | cp /tmp/foodata' }, { label: 'C', text: 'foo > /tmp/foodata' }, { label: 'D', text: 'foo | tee /tmp/foodata' }, { label: 'E', text: 'foo > stdout >> /tmp/foodata' }
-        ],
-        correctAnswers: ['D'], explanation: 'correct answer: D'
-    },
-    {
-        id: 48, type: 'single-choice',
-        text: "What output will be displayed when the user fred executes the following command?\n  echo 'fred $USER'",
-        options: [
-            { label: 'A', text: 'fred fred' }, { label: 'B', text: 'fred /home/fred/' }, { label: 'C', text: "'fred $USER'" }, { label: 'D', text: 'fred $USER' }, { label: 'E', text: "'fred fred'" }
-        ],
-        correctAnswers: ['D'], explanation: 'correct answer: D'
-    },
-    {
-        id: 49, type: 'single-choice',
-        text: 'Which of the following commands displays the path to the executable file that would be executed when the command foo is invoked?',
-        options: [
-            { label: 'A', text: 'lsattr foo' }, { label: 'B', text: 'apropos foo' }, { label: 'C', text: 'locate foo' }, { label: 'D', text: 'whatis foo' }, { label: 'E', text: 'which foo' }
-        ],
-        correctAnswers: ['E'], explanation: 'correct answer: E'
-    },
-    {
-        id: 50, type: 'single-choice',
-        text: 'When redirecting the output of find to the xargs command, what option to find is useful if the filenames contain spaces?',
-        options: [
-            { label: 'A', text: '-rep-space' }, { label: 'B', text: '-printnul' }, { label: 'C', text: '-nospace' }, { label: 'D', text: '-ignore-space' }, { label: 'E', text: '-print0' }
-        ],
-        correctAnswers: ['E'], explanation: 'correct answer: E'
-    },
-    {
-        id: 51, type: 'multiple-choice',
-        text: 'Which of the following commands can be used to determine how long the system has been running? (Choose two.)',
-        options: [
-            { label: 'A', text: 'uptime' }, { label: 'B', text: 'up' }, { label: 'C', text: 'time --up' }, { label: 'D', text: 'uname -u' }, { label: 'E', text: 'top' }
-        ],
-        correctAnswers: ['A', 'E'], explanation: 'correct answer: A E'
-    },
-    {
-        id: 52, type: 'single-choice',
-        text: 'What is true regarding the command\n  ls > files\nif files does not exist?',
-        options: [
-            { label: 'A', text: 'The output of ls is printed to the terminal' },
-            { label: 'B', text: 'files is created and contains the output of ls' },
-            { label: 'C', text: 'An error message is shown and ls is not executed' },
-            { label: 'D', text: 'The command files is executed and receives the output of ls' },
-            { label: 'E', text: 'Any output of ls is discarded' }
-        ],
-        correctAnswers: ['B'], explanation: 'correct answer: B'
-    },
-    {
-        id: 53, type: 'single-choice',
-        text: "Which of the following files, located in a user's home directory, contains the Bash history?",
-        options: [
-            { label: 'A', text: '.bashrc_history' }, { label: 'B', text: '.bash_histfile' }, { label: 'C', text: '.history' }, { label: 'D', text: '.bash_history' }, { label: 'E', text: '.history_bash' }
-        ],
-        correctAnswers: ['D'], explanation: 'correct answer: D'
-    },
-    {
-        id: 54, type: 'multiple-choice',
-        text: 'Which wildcards will match the following filenames? (Choose two.)\n ttyS0\n ttyS1\n ttyS2',
-        options: [
-            { label: 'A', text: 'ttyS[1-5]' }, { label: 'B', text: 'tty?[0-5]' }, { label: 'C', text: 'tty*2' }, { label: 'D', text: 'tty[A-Z][012]' }, { label: 'E', text: 'tty[Ss][02]' }
-        ],
-        correctAnswers: ['B', 'D'], explanation: 'correct answer: B D'
-    },
-    {
-        id: 55, type: 'single-choice',
-        text: 'Which of the following commands redirects the output of ls to standard error?',
-        options: [
-            { label: 'A', text: 'ls >-1' }, { label: 'B', text: 'ls <<ERR' }, { label: 'C', text: 'ls >&2' }, { label: 'D', text: 'ls >>2' }, { label: 'E', text: 'ls |error' }
-        ],
-        correctAnswers: ['C'], explanation: 'correct answer: C'
-    },
-    {
-        id: 56, type: 'single-choice',
-        text: 'Which of the following commands displays the contents of a gzip compressed tar archive?',
-        options: [
-            { label: 'A', text: 'gzip archive.tgz | tar xvf' }, { label: 'B', text: 'tar -fzt archive.tgz' }, { label: 'C', text: 'gzip -d archive.tgz | tar tvf' }, { label: 'D', text: 'tar cf archive.tgz' }, { label: 'E', text: 'tar ztf archive.tgz' }
-        ],
-        correctAnswers: ['E'], explanation: 'correct answer: E'
-    },
-    {
-        id: 57, type: 'single-choice',
-        text: 'Which of the following commands prints a list of usernames (first column) and their primary group (fourth column) from the /etc/passwd file?',
-        options: [
-            { label: 'A', text: 'fmt -f 1,4 /etc/passwd' }, { label: 'B', text: 'cut -d : -f 1,4 /etc/passwd' }, { label: 'C', text: 'sort -t : -k 1,4 /etc/passwd' }, { label: 'D', text: 'paste -f 1,4 /etc/passwd' }, { label: 'E', text: 'split -c 1,4 /etc/passwd' }
-        ],
-        correctAnswers: ['B'], explanation: 'correct answer: B'
-    },
-    {
-        id: 58, type: 'single-choice',
-        text: 'Which of the following regular expressions represents a single upper-case letter?',
-        options: [
-            { label: 'A', text: ':UPPER:' }, { label: 'B', text: '[A-Z]' }, { label: 'C', text: '!a-z' }, { label: 'D', text: '%C' }, { label: 'E', text: '{AZ}' }
-        ],
-        correctAnswers: ['B'], explanation: 'correct answer: B'
-    },
-    {
-        id: 59, type: 'fill-in',
-        text: 'Which command is used to start another command with a given nice level? (Specify ONLY the command without any path or parameters.)',
-        correctAnswers: ['nice'], explanation: 'correct answer: nice'
-    },
-    {
-        id: 60, type: 'single-choice',
-        text: 'Given a log file loga.log with timestamps of the format DD/MM/YYYY:hh:mm:ss, which command filters out all log entries in the time period between 8:00 am and 8:59 am?',
-        options: [
-            { label: 'A', text: "grep -E ':08:[09]+:[09]+' loga.log" },
-            { label: 'B', text: "grep -E ':08:[00]+' loga.log" },
-            { label: 'C', text: "grep -E loga.log ':08:[0-9]+:[0-9]+'" },
-            { label: 'D', text: "grep loga.log ':08:[0-9]:[0-9]'" },
-            { label: 'E', text: "grep -E ':08:[0-9]+:[0-9]+' loga.log" }
-        ],
-        correctAnswers: ['E'], explanation: 'correct answer: E'
-    }
+  {
+    id: 1,
+    type: 'single-choice',
+    text: `Which type of file system is created by mkfs when it is executed with the block device name only and without any additional parameters?`,
+    options: [
+      { label: 'A', text: `XFS` },
+      { label: 'B', text: `VFAT` },
+      { label: 'C', text: `ext2` },
+      { label: 'D', text: `ext3` },
+      { label: 'E', text: `ext4` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 2,
+    type: 'single-choice',
+    text: `Which umask value ensures that new directories can be read, written and listed by their owning user, read and listed by their owning group and are not accessible at all for everyone else?`,
+    options: [
+      { label: 'A', text: `0750` },
+      { label: 'B', text: `0027` },
+      { label: 'C', text: `0036` },
+      { label: 'D', text: `7640` },
+      { label: 'E', text: `0029` },
+    ],
+    correctAnswers: ["B"],
+    explanation: '',
+  },
+  {
+    id: 3,
+    type: 'single-choice',
+    text: `Which of the following commands changes the number of days before the ext3 filesystem on /dev/sda1 has to run through a full filesystem check while booting?`,
+    options: [
+      { label: 'A', text: `tune2fs -d 200 /dev/sda1` },
+      { label: 'B', text: `tune2fs -i 200 /dev/sda1` },
+      { label: 'C', text: `tune2fs -c 200 /dev/sda1` },
+      { label: 'D', text: `tune2fs -n 200 /dev/sda1` },
+      { label: 'E', text: `tune2fs --days 200 /dev/sda1` },
+    ],
+    correctAnswers: ["B"],
+    explanation: '',
+  },
+  {
+    id: 4,
+    type: 'single-choice',
+    text: `Which is the default percentage of reserved space for the root user on new ext4 filesystems?`,
+    options: [
+      { label: 'A', text: `10%` },
+      { label: 'B', text: `3%` },
+      { label: 'C', text: `15%` },
+      { label: 'D', text: `0%` },
+      { label: 'E', text: `5%` },
+    ],
+    correctAnswers: ["E"],
+    explanation: '',
+  },
+  {
+    id: 5,
+    type: 'single-choice',
+    text: `Which of the following is true when a file system, which is neither listed in /etc/fstab nor known to system, is mounted manually?`,
+    options: [
+      { label: 'A', text: `systemd ignores any manual mounts which are not done using the systemctl mount command` },
+      { label: 'B', text: `The command systemctl mountsync can be used to create a mount unit based on the existing mount` },
+      { label: 'C', text: `systemd automatically generates a mount unit and monitors the mount point without changing it` },
+      { label: 'D', text: `Unless a systemd mount unit is created, systemd unmounts the file system after a short period of time` },
+      { label: 'E', text: `systemctl unmount must be used to remove the mount because system opens a file descriptor on the mount point` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 6,
+    type: 'fill-in',
+    text: `Which program updates the database that is used by the locate command?.`,
+    correctInput: `updatedb`,
+    explanation: '',
+  },
+  {
+    id: 7,
+    type: 'single-choice',
+    text: `What does the command mount --bind do?`,
+    options: [
+      { label: 'A', text: `It makes the contents of one directory available in another directory` },
+      { label: 'B', text: `It mounts all available filesystems to the current directory` },
+      { label: 'C', text: `It mounts all user mountable filesystems to the user’s home directory` },
+      { label: 'D', text: `It mounts all file systems listed in /etc/fstab which have the option userbindset` },
+      { label: 'E', text: `It permanently mounts a regular file to a directory` },
+    ],
+    correctAnswers: ["A"],
+    explanation: '',
+  },
+  {
+    id: 8,
+    type: 'single-choice',
+    text: `Consider the following output from the command ls -i: 525385 a.txt How would a new file named c.txt be created with the same inode number as a.txt (Inode 525385)?`,
+    options: [
+      { label: 'A', text: `ln -h a.txt c.txt` },
+      { label: 'B', text: `ln c.txt a.txt` },
+      { label: 'C', text: `ln a.txt c.txt` },
+      { label: 'D', text: `ln -f c.txt a.txt` },
+      { label: 'E', text: `ln -i 525385 c.txt` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 9,
+    type: 'multiple-choice',
+    text: `Consider the following directory: drwxrwxr-x 2 root sales 4096 Jan 1 15:21 sales Which command ensures new files created within the directory sales are owned by the group sales? (Choose two.)`,
+    options: [
+      { label: 'A', text: `chmod g+s sales` },
+      { label: 'B', text: `setpol -R newgroup=sales sales` },
+      { label: 'C', text: `chgrp -p sales sales` },
+      { label: 'D', text: `chown --persistent *.sales sales` },
+      { label: 'E', text: `chmod 2775 sales` },
+    ],
+    correctAnswers: ["A", "E"],
+    explanation: '',
+  },
+  {
+    id: 10,
+    type: 'multiple-choice',
+    text: `In order to display all currently mounted filesystems, which of the following commands could be used? (Choose two.)`,
+    options: [
+      { label: 'A', text: `cat /proc/self/mounts` },
+      { label: 'B', text: `free` },
+      { label: 'C', text: `lsmounts` },
+      { label: 'D', text: `mount` },
+      { label: 'E', text: `cat /proc/filesystems` },
+    ],
+    correctAnswers: ["A", "D"],
+    explanation: '',
+  },
+  {
+    id: 11,
+    type: 'fill-in',
+    text: `Which command displays the current disk space usage for all mounted file systems?`,
+    correctInput: `df`,
+    explanation: '',
+  },
+  {
+    id: 12,
+    type: 'single-choice',
+    text: `Which chown command changes the ownership to dave and the group to staff on a file named data.txt?`,
+    options: [
+      { label: 'A', text: `chown dave/staff data.txt` },
+      { label: 'B', text: `chown -u dave -g staff data.txt` },
+      { label: 'C', text: `chown --user dave --group staff data.txt` },
+      { label: 'D', text: `chown dave+staff data.txt` },
+      { label: 'E', text: `chown dave:staff data.txt` },
+    ],
+    correctAnswers: ["E"],
+    explanation: '',
+  },
+  {
+    id: 13,
+    type: 'single-choice',
+    text: `When considering the use of hard links, what are valid reasons not to use hard links?`,
+    options: [
+      { label: 'A', text: `Hard links are not available on all Linux systems because traditional filesystems, such as ext4, do not support them` },
+      { label: 'B', text: `Each hard link has individual ownership, permissions and ACLs which can lead to unintended disclosure of file content` },
+      { label: 'C', text: `Hard links are specific to one filesystem and cannot point to files on another filesystem` },
+      { label: 'D', text: `If users other than root should be able to create hard links, suln has to be installed and configured` },
+      { label: 'E', text: `When a hard linked file is changed, a copy of the file is created and consumes additional space` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 14,
+    type: 'single-choice',
+    text: `In compliance with the FHS, in which of the directories are man pages found?`,
+    options: [
+      { label: 'A', text: `/opt/man/` },
+      { label: 'B', text: `/usr/doc/` },
+      { label: 'C', text: `/usr/share/man/` },
+      { label: 'D', text: `/var/pkg/man` },
+      { label: 'E', text: `/var/man/` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 15,
+    type: 'fill-in',
+    text: `Which file in the /proc filesystem lists parameters passed from the bootloader to the kernel?`,
+    correctInput: `cmdline`,
+    explanation: '',
+  },
+  {
+    id: 16,
+    type: 'single-choice',
+    text: `What is the process ID number of the init process on a System V init based system?`,
+    options: [
+      { label: 'A', text: `-1` },
+      { label: 'B', text: `0` },
+      { label: 'C', text: `1` },
+      { label: 'D', text: `It is different with each reboot` },
+      { label: 'E', text: `It is set to the current run level` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 17,
+    type: 'single-choice',
+    text: `Which daemon handles power management events on a Linux system?`,
+    options: [
+      { label: 'A', text: `acpid` },
+      { label: 'B', text: `batteryd` },
+      { label: 'C', text: `pwrmgntd` },
+      { label: 'D', text: `psd` },
+      { label: 'E', text: `inetd` },
+    ],
+    correctAnswers: ["A"],
+    explanation: '',
+  },
+  {
+    id: 18,
+    type: 'multiple-choice',
+    text: `Which of the following statements are true about the boot sequence of a PC using a BIOS? (Choose two.)`,
+    options: [
+      { label: 'A', text: `Some parts of the boot process can be configured from the BIOS` },
+      { label: 'B', text: `Linux does not require the assistance of the BIOS to boot a computer` },
+      { label: 'C', text: `The BIOS boot process starts only if secondary storage, such as the hard disk, is functional` },
+      { label: 'D', text: `The BIOS initiates the boot process after turning the computer on` },
+      { label: 'E', text: `The BIOS is started by loading hardware drivers from secondary storage, such as the hard disk` },
+    ],
+    correctAnswers: ["A", "D"],
+    explanation: '',
+  },
+  {
+    id: 19,
+    type: 'multiple-choice',
+    text: `What is true regarding UEFI firmware? (Choose two.)`,
+    options: [
+      { label: 'A', text: `It can read and interpret partition tables` },
+      { label: 'B', text: `It can use and read certain file systems` },
+      { label: 'C', text: `It stores its entire configuration on the /boot/ partition` },
+      { label: 'D', text: `It is stored in a special area within the GPT metadata` },
+      { label: 'E', text: `It is loaded from a fixed boot disk position` },
+    ],
+    correctAnswers: ["A", "B"],
+    explanation: '',
+  },
+  {
+    id: 20,
+    type: 'single-choice',
+    text: `A faulty kernel module is causing issues with a network interface card. Which of the following actions ensures that this module is not loaded automatically when the system boots?`,
+    options: [
+      { label: 'A', text: `Using lsmod --remove --autocleanwithout specifying the name of a specific module` },
+      { label: 'B', text: `Using modinfo -kfollowed by the name of the offending module` },
+      { label: 'C', text: `Using modprobe -rfollowed by the name of the offending module` },
+      { label: 'D', text: `Adding a blacklist line including the name of the offending module to the file /etc/modprobe.d/blacklist.conf` },
+      { label: 'E', text: `Deleting the kernel module’s directory from the file system and recompiling the kernel, including its modules` },
+    ],
+    correctAnswers: ["D"],
+    explanation: '',
+  },
+  {
+    id: 21,
+    type: 'multiple-choice',
+    text: `When is the content of the kernel ring buffer reset? (Choose two.)`,
+    options: [
+      { label: 'A', text: `When the ring buffer is explicitly reset using the command dmesg --clear` },
+      { label: 'B', text: `When the ring buffer is read using dmesg without any additional parameters` },
+      { label: 'C', text: `When a configurable amount of time, 15 minutes by default, has passed` },
+      { label: 'D', text: `When the kernel loads a previously unloaded kernel module` },
+      { label: 'E', text: `When the system is shut down or rebooted` },
+    ],
+    correctAnswers: ["A", "E"],
+    explanation: '',
+  },
+  {
+    id: 22,
+    type: 'single-choice',
+    text: `What is the first program the Linux kernel starts at boot time when using System V init?`,
+    options: [
+      { label: 'A', text: `/lib/init.so` },
+      { label: 'B', text: `/proc/sys/kernel/init` },
+      { label: 'C', text: `/etc/rc.d/rcinit` },
+      { label: 'D', text: `/sbin/init` },
+      { label: 'E', text: `/boot/init` },
+    ],
+    correctAnswers: ["D"],
+    explanation: '',
+  },
+  {
+    id: 23,
+    type: 'single-choice',
+    text: `A Debian package creates several files during its installation. Which of the following commands searches for packages owning the file /etc/debian_version?`,
+    options: [
+      { label: 'A', text: `apt-get search /etc/debian_version` },
+      { label: 'B', text: `apt -r /etc/debian_version` },
+      { label: 'C', text: `find /etc/debian_version -dpkg` },
+      { label: 'D', text: `dpkg -S  /etc/debian_version` },
+      { label: 'E', text: `apt-file /etc/debian_version` },
+    ],
+    correctAnswers: ["D"],
+    explanation: '',
+  },
+  {
+    id: 24,
+    type: 'single-choice',
+    text: `What is contained on the EFI System Partition?`,
+    options: [
+      { label: 'A', text: `The Linux root file system` },
+      { label: 'B', text: `The first stage boot loader` },
+      { label: 'C', text: `The default swap space file` },
+      { label: 'D', text: `The Linux default shell binaries` },
+      { label: 'E', text: `The user home directories` },
+    ],
+    correctAnswers: ["B"],
+    explanation: '',
+  },
+  {
+    id: 25,
+    type: 'multiple-choice',
+    text: `Which of the following directories on a 64 bit Linux system typically contain shared libraries? (Choose two.)`,
+    options: [
+      { label: 'A', text: `~/.lib64/` },
+      { label: 'B', text: `/usr/lib64/` },
+      { label: 'C', text: `/var/lib64/` },
+      { label: 'D', text: `/lib64/` },
+      { label: 'E', text: `/opt/lib64/` },
+    ],
+    correctAnswers: ["B", "D"],
+    explanation: '',
+  },
+  {
+    id: 26,
+    type: 'multiple-choice',
+    text: `Which of the following files exist in a standard GRUB 2 installation? (Choose two.)`,
+    options: [
+      { label: 'A', text: `/boot/grub/stages/stage0` },
+      { label: 'B', text: `/boot/grub/i386-pc/lvm.mod` },
+      { label: 'C', text: `/boot/grub/fstab` },
+      { label: 'D', text: `/boot/grub/grub.cfg` },
+      { label: 'E', text: `/boot/grub/linux/vmlinuz` },
+    ],
+    correctAnswers: ["B", "D"],
+    explanation: '',
+  },
+  {
+    id: 27,
+    type: 'single-choice',
+    text: `Which of the following commands installs all packages with a name ending with the string foo?`,
+    options: [
+      { label: 'A', text: `zypper get "*foo"` },
+      { label: 'B', text: `zypper update "foo?"` },
+      { label: 'C', text: `zypper force "foo*"` },
+      { label: 'D', text: `zypper install "*foo"` },
+      { label: 'E', text: `zypper add ".*foo"` },
+    ],
+    correctAnswers: ["D"],
+    explanation: '',
+  },
+  {
+    id: 28,
+    type: 'multiple-choice',
+    text: `Which of the following properties of a Linux system should be changed when a virtual machine is cloned? (Choose two.)`,
+    options: [
+      { label: 'A', text: `The partitioning scheme` },
+      { label: 'B', text: `The file system` },
+      { label: 'C', text: `The D-Bus Machine ID` },
+      { label: 'D', text: `The permissions of /root/` },
+      { label: 'E', text: `The SSH host keys` },
+    ],
+    correctAnswers: ["C", "E"],
+    explanation: '',
+  },
+  {
+    id: 29,
+    type: 'single-choice',
+    text: `Which of the following commands installs GRUB 2 into the master boot record on the third hard disk?`,
+    options: [
+      { label: 'A', text: `grub2 install /dev/sdc` },
+      { label: 'B', text: `grub-mkrescue /dev/sdc` },
+      { label: 'C', text: `grub-mbrinstall /dev/sdc` },
+      { label: 'D', text: `grub-setup /dev/sdc` },
+      { label: 'E', text: `grub-install /dev/sdc` },
+    ],
+    correctAnswers: ["E"],
+    explanation: '',
+  },
+  {
+    id: 30,
+    type: 'single-choice',
+    text: `Which of the following partition types is used for Linux swap spaces when partitioning hard disk drives?`,
+    options: [
+      { label: 'A', text: `7` },
+      { label: 'B', text: `82` },
+      { label: 'C', text: `83` },
+      { label: 'D', text: `8e` },
+      { label: 'E', text: `fd` },
+    ],
+    correctAnswers: ["B"],
+    explanation: '',
+  },
+  {
+    id: 31,
+    type: 'multiple-choice',
+    text: `What is true regarding the configuration of yum? (Choose two.)`,
+    options: [
+      { label: 'A', text: `Changes to the repository configuration become active after running yum confupdate` },
+      { label: 'B', text: `Changes to the yum configuration become active after restarting the yumd service` },
+      { label: 'C', text: `The configuration of package repositories can be divided into multiple files` },
+      { label: 'D', text: `Repository configurations can include variables such as $basearch or $releasever` },
+      { label: 'E', text: `In case /etc/yum.repos.d/ contains files, /etc/yum.config ignored` },
+    ],
+    correctAnswers: ["C", "D"],
+    explanation: '',
+  },
+  {
+    id: 32,
+    type: 'single-choice',
+    text: `Which of the following apt-get subcommands installs the newest versions of all currently installed packages?`,
+    options: [
+      { label: 'A', text: `auto-update` },
+      { label: 'B', text: `dist-upgrade` },
+      { label: 'C', text: `full-upgrade` },
+      { label: 'D', text: `install` },
+      { label: 'E', text: `update` },
+    ],
+    correctAnswers: ["B"],
+    explanation: '',
+  },
+  {
+    id: 33,
+    type: 'single-choice',
+    text: `Which command uninstalls a package but keeps its configuration files in case the package is re-installed?`,
+    options: [
+      { label: 'A', text: `dpkg -s pkgname` },
+      { label: 'B', text: `dpkg -L pkgname` },
+      { label: 'C', text: `dpkg -P pkgname` },
+      { label: 'D', text: `dpkg -v pkgname` },
+      { label: 'E', text: `dpkg -r pkgname` },
+    ],
+    correctAnswers: ["E"],
+    explanation: '',
+  },
+  {
+    id: 34,
+    type: 'single-choice',
+    text: `Which of the following commands lists the dependencies of the RPM package file foo.rpm?`,
+    options: [
+      { label: 'A', text: `rpm -qpR foo.rpm` },
+      { label: 'B', text: `rpm -dep foo` },
+      { label: 'C', text: `rpm -ld foo.rpm` },
+      { label: 'D', text: `rpm -R foo.rpm` },
+      { label: 'E', text: `rpm -pD foo` },
+    ],
+    correctAnswers: ["A"],
+    explanation: '',
+  },
+  {
+    id: 35,
+    type: 'single-choice',
+    text: `What is the maximum niceness value that a regular user can assign to a process with the nice command when executing a new process?`,
+    options: [
+      { label: 'A', text: `9` },
+      { label: 'B', text: `15` },
+      { label: 'C', text: `19` },
+      { label: 'D', text: `49` },
+      { label: 'E', text: `99` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 36,
+    type: 'multiple-choice',
+    text: `Which of the following commands list all files and directories within the /tmp/ directory and its subdirectories which are owned by the user root? (Choose two.)`,
+    options: [
+      { label: 'A', text: `find /tmp -user root -print` },
+      { label: 'B', text: `find -path /tmp -uid root` },
+      { label: 'C', text: `find /tmp -uid root -print` },
+      { label: 'D', text: `find /tmp -user root` },
+      { label: 'E', text: `find -path /tmp -user root -print` },
+    ],
+    correctAnswers: ["A", "D"],
+    explanation: '',
+  },
+  {
+    id: 37,
+    type: 'multiple-choice',
+    text: `Which of the following are valid stream redirection operators within Bash? (Choose two.)`,
+    options: [
+      { label: 'A', text: `<` },
+      { label: 'B', text: `#>` },
+      { label: 'C', text: `%>` },
+      { label: 'D', text: `>>>` },
+      { label: 'E', text: `2>&1` },
+    ],
+    correctAnswers: ["A", "E"],
+    explanation: '',
+  },
+  {
+    id: 38,
+    type: 'single-choice',
+    text: `Which of the following vi commands deletes two lines, the current and the following line?`,
+    options: [
+      { label: 'A', text: `d2` },
+      { label: 'B', text: `2d` },
+      { label: 'C', text: `2dd` },
+      { label: 'D', text: `dd2` },
+      { label: 'E', text: `de12` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 39,
+    type: 'single-choice',
+    text: `The command dbmaint & was used to run dbmaint in the background. However, dbmaint is terminated after logging out of the system. Which alternative dbmaint invocation lets dbmaint continue to run, even when the user, running the program, logs out?`,
+    options: [
+      { label: 'A', text: `job -b dmaint` },
+      { label: 'B', text: `dbmaint &>/dev/pts/null` },
+      { label: 'C', text: `nohup dbmaint &` },
+      { label: 'D', text: `bg dbmaint` },
+      { label: 'E', text: `wait dbmaint` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 40,
+    type: 'multiple-choice',
+    text: `From a Bash shell, which of the following commands directly execute the instructions from the file /usr/local/bin/runme.sh without starting a subshell? (Choose two.)`,
+    options: [
+      { label: 'A', text: `source /usr/local/bin/runme.sh` },
+      { label: 'B', text: `/usr/local/bin/runme.sh` },
+      { label: 'C', text: `/bin/bash /usr/local/bin/runme.sh` },
+      { label: 'D', text: `.  /usr/local/bin/runme.sh` },
+      { label: 'E', text: `run /usr/local/bin/runme.sh` },
+    ],
+    correctAnswers: ["A", "D"],
+    explanation: '',
+  },
+  {
+    id: 41,
+    type: 'fill-in',
+    text: `Which program runs a command in specific intervals and refreshes the display of the program’s output?`,
+    correctInput: `watch`,
+    explanation: '',
+  },
+  {
+    id: 42,
+    type: 'single-choice',
+    text: `Immediately after deleting 3 lines of text in vi and moving the cursor to a different line, which single character command will insert the deleted content below the current line?`,
+    options: [
+      { label: 'A', text: `i (lowercase)` },
+      { label: 'B', text: `p (lowercase)` },
+      { label: 'C', text: `P (uppercase)` },
+      { label: 'D', text: `U (uppercase)` },
+      { label: 'E', text: `u (lowercase)` },
+    ],
+    correctAnswers: ["B"],
+    explanation: '',
+  },
+  {
+    id: 43,
+    type: 'single-choice',
+    text: `Which of the following commands changes all CR-LF line breaks in the text file userlist.txt to Linux standard LF line breaks and stores the result in newlist.txt?`,
+    options: [
+      { label: 'A', text: `tr -d '\\r' < userlist.txt > newlist.txt` },
+      { label: 'B', text: `tr -c '\\n\\r' '' <newlist.txt> userlist.txt` },
+      { label: 'C', text: `tr '\\r\\n' '' <userlist.txt> newlist.txt` },
+      { label: 'D', text: `tr '\\r' '\\n' userlist.txt newlist.txt` },
+      { label: 'E', text: `tr -s '/^M/^J/' userlist.txt newlist.txt` },
+    ],
+    correctAnswers: ["A"],
+    explanation: '',
+  },
+  {
+    id: 44,
+    type: 'single-choice',
+    text: `Given the following input stream: txt1.txt atxt.txt txtB.txt Which of the following regular expressions turns this input stream into the following output stream? txt1.bak.txt atxt.bak.txt txtB.bak.txt`,
+    options: [
+      { label: 'A', text: `s/^.txt/.bak/` },
+      { label: 'B', text: `s/txt/bak.txt/` },
+      { label: 'C', text: `s/txt$/bak.txt/` },
+      { label: 'D', text: `s/^txt$/.bak^/` },
+      { label: 'E', text: `s/[.txt]/.bak$1/` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 45,
+    type: 'single-choice',
+    text: `Which command must be entered before exiting vi to save the current file as filea.txt?`,
+    options: [
+      { label: 'A', text: `%s filea.txt` },
+      { label: 'B', text: `%w filea.txt` },
+      { label: 'C', text: `:save filea.txt` },
+      { label: 'D', text: `:w filea.txt` },
+      { label: 'E', text: `:s filea.txt` },
+    ],
+    correctAnswers: ["D"],
+    explanation: '',
+  },
+  {
+    id: 46,
+    type: 'single-choice',
+    text: `Which of the following signals is sent to a process when the key combination Ctrl+C is pressed on the keyboard?`,
+    options: [
+      { label: 'A', text: `SIGTERM` },
+      { label: 'B', text: `SIGCONT` },
+      { label: 'C', text: `SIGSTOP` },
+      { label: 'D', text: `SIGKILL` },
+      { label: 'E', text: `SIGINT` },
+    ],
+    correctAnswers: ["E"],
+    explanation: '',
+  },
+  {
+    id: 47,
+    type: 'single-choice',
+    text: `Which of the following commands displays the output of the foo command on the screen and also writes it to a file called /tmp/foodata?`,
+    options: [
+      { label: 'A', text: `foo | less /tmp/foodata` },
+      { label: 'B', text: `foo | cp /tmp/foodata` },
+      { label: 'C', text: `foo > /tmp/foodata` },
+      { label: 'D', text: `foo | tee /tmp/foodata` },
+      { label: 'E', text: `foo > stdout >> /tmp/foodata` },
+    ],
+    correctAnswers: ["D"],
+    explanation: '',
+  },
+  {
+    id: 48,
+    type: 'single-choice',
+    text: `What output will be displayed when the user fred executes the following command? echo 'fred $USER’`,
+    options: [
+      { label: 'A', text: `fred fred` },
+      { label: 'B', text: `fred /home/fred/` },
+      { label: 'C', text: `'fred $USER’` },
+      { label: 'D', text: `fred $USER` },
+      { label: 'E', text: `'fred fred’` },
+    ],
+    correctAnswers: ["D"],
+    explanation: '',
+  },
+  {
+    id: 49,
+    type: 'single-choice',
+    text: `Which of the following commands displays the path to the executable file that would be executed when the command foo is invoked?`,
+    options: [
+      { label: 'A', text: `lsattr foo` },
+      { label: 'B', text: `apropos foo` },
+      { label: 'C', text: `locate foo` },
+      { label: 'D', text: `whatis foo` },
+      { label: 'E', text: `which foo` },
+    ],
+    correctAnswers: ["E"],
+    explanation: '',
+  },
+  {
+    id: 50,
+    type: 'single-choice',
+    text: `When redirecting the output of find to the xargs command, what option to find is useful if the filenames contain spaces?`,
+    options: [
+      { label: 'A', text: `-rep-space` },
+      { label: 'B', text: `-printnul` },
+      { label: 'C', text: `-nospace` },
+      { label: 'D', text: `-ignore-space` },
+      { label: 'E', text: `-print0` },
+    ],
+    correctAnswers: ["E"],
+    explanation: '',
+  },
+  {
+    id: 51,
+    type: 'multiple-choice',
+    text: `Which of the following commands can be used to determine how long the system has been running? (Choose two.)`,
+    options: [
+      { label: 'A', text: `uptime` },
+      { label: 'B', text: `up` },
+      { label: 'C', text: `time --up` },
+      { label: 'D', text: `uname -u` },
+      { label: 'E', text: `top` },
+    ],
+    correctAnswers: ["A", "E"],
+    explanation: '',
+  },
+  {
+    id: 52,
+    type: 'single-choice',
+    text: `What is true regarding the command ls > files if files does not exist?`,
+    options: [
+      { label: 'A', text: `The output of ls is printed to the terminal` },
+      { label: 'B', text: `files is created and contains the output of ls` },
+      { label: 'C', text: `An error message is shown and ls is not executed` },
+      { label: 'D', text: `The command files is executed and receives the output of ls` },
+      { label: 'E', text: `Any output of ls is discarded` },
+    ],
+    correctAnswers: ["B"],
+    explanation: '',
+  },
+  {
+    id: 53,
+    type: 'single-choice',
+    text: `Which of the following files, located in a user’s home directory, contains the Bash history?`,
+    options: [
+      { label: 'A', text: `.bashrc_history` },
+      { label: 'B', text: `.bash_histfile` },
+      { label: 'C', text: `.history` },
+      { label: 'D', text: `.bash_history` },
+      { label: 'E', text: `.history_bash` },
+    ],
+    correctAnswers: ["D"],
+    explanation: '',
+  },
+  {
+    id: 54,
+    type: 'multiple-choice',
+    text: `Which wildcards will match the following filenames? (Choose two.) ttyS0 ttyS1 ttyS2`,
+    options: [
+      { label: 'A', text: `ttyS[1-5]` },
+      { label: 'B', text: `tty?[0-5]` },
+      { label: 'C', text: `tty*2` },
+      { label: 'D', text: `tty[A-Z][012]` },
+      { label: 'E', text: `tty[Ss][02]` },
+    ],
+    correctAnswers: ["B", "D"],
+    explanation: '',
+  },
+  {
+    id: 55,
+    type: 'single-choice',
+    text: `Which of the following commands redirects the output of ls to standard error?`,
+    options: [
+      { label: 'A', text: `ls >-1` },
+      { label: 'B', text: `ls <<ERR` },
+      { label: 'C', text: `ls >&2` },
+      { label: 'D', text: `ls >>2` },
+      { label: 'E', text: `ls |error` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 56,
+    type: 'single-choice',
+    text: `Which of the following commands displays the contents of a gzip compressed tar archive?`,
+    options: [
+      { label: 'A', text: `gzip archive.tgz | tar xvf` },
+      { label: 'B', text: `tar -fzt archive.tgz` },
+      { label: 'C', text: `gzip -d archive.tgz | tar tvf` },
+      { label: 'D', text: `tar cf archive.tgz` },
+      { label: 'E', text: `tar ztf archive.tgz` },
+    ],
+    correctAnswers: ["E"],
+    explanation: '',
+  },
+  {
+    id: 57,
+    type: 'single-choice',
+    text: `Which of the following commands prints a list of usernames (first column) and their primary group (fourth column) from the /etc/passwd file?`,
+    options: [
+      { label: 'A', text: `fmt -f 1,4 /etc/passwd` },
+      { label: 'B', text: `cut -d : -f 1,4 /etc/passwd` },
+      { label: 'C', text: `sort -t : -k 1,4 /etc/passwd` },
+      { label: 'D', text: `paste -f 1,4 /etc/passwd` },
+      { label: 'E', text: `split -c 1,4 /etc/passwd` },
+    ],
+    correctAnswers: ["B"],
+    explanation: '',
+  },
+  {
+    id: 58,
+    type: 'single-choice',
+    text: `Which of the following regular expressions represents a single upper-case letter?`,
+    options: [
+      { label: 'A', text: `:UPPER:` },
+      { label: 'B', text: `[A-Z]` },
+      { label: 'C', text: `!a-z` },
+      { label: 'D', text: `%C` },
+      { label: 'E', text: `{AZ}` },
+    ],
+    correctAnswers: ["B"],
+    explanation: '',
+  },
+  {
+    id: 59,
+    type: 'fill-in',
+    text: `Which command is used to start another command with a given nice level?`,
+    correctInput: `nice`,
+    explanation: '',
+  },
+  {
+    id: 60,
+    type: 'single-choice',
+    text: `Given a log file loga.log with timestamps of the format DD/MM/YYYY:hh:mm:ss, which command filters out all log entries in the time period between 8:00 am and 8:59 am?`,
+    options: [
+      { label: 'A', text: `grep -E ':08:[09]+:[09]+’ loga.log` },
+      { label: 'B', text: `grep -E ':08:[00]+’ loga.log` },
+      { label: 'C', text: `grep -E loga.log ':08:[0-9]+:[0-9]+’` },
+      { label: 'D', text: `grep loga.log ':08:[0-9]:[0-9]’` },
+      { label: 'E', text: `grep -E ':08:[0-9]+:[0-9]+’ loga.log` },
+    ],
+    correctAnswers: ["E"],
+    explanation: '',
+  },
+  {
+    id: 61,
+    type: 'multiple-choice',
+    text: `Instead of supplying an explicit device in /etc/fstab for mounting, what other options may be used to identify the intended partition? (Choose two.)`,
+    options: [
+      { label: 'A', text: `LABEL` },
+      { label: 'B', text: `ID` },
+      { label: 'C', text: `FIND` },
+      { label: 'D', text: `NAME` },
+      { label: 'E', text: `UUID` },
+    ],
+    correctAnswers: ["A", "E"],
+    explanation: '',
+  },
+  {
+    id: 62,
+    type: 'single-choice',
+    text: `A yum repository can declare sets of related packages. Which yum command installs all packages belonging to the group admintools?`,
+    options: [
+      { label: 'A', text: `yum pkgsel --install admintools` },
+      { label: 'B', text: `yum install admintools/*` },
+      { label: 'C', text: `yum groupinstall admintools` },
+      { label: 'D', text: `yum taskinstall admintools` },
+      { label: 'E', text: `yum collection install admintools` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 63,
+    type: 'fill-in',
+    text: `What directory contains configuration files for additional yum repositories?`,
+    correctInput: `/etc/yum.repos.d`,
+    explanation: '',
+  },
+  {
+    id: 64,
+    type: 'single-choice',
+    text: `Which of the following commands installs the GRUB boot files into the currently active file systems and the boot loader into the first partition of the first disk?`,
+    options: [
+      { label: 'A', text: `grub-install /dev/sda` },
+      { label: 'B', text: `grub-install /dev/sda1` },
+      { label: 'C', text: `grub-install current /dev/sda0` },
+      { label: 'D', text: `grub-install /dev/sda0` },
+      { label: 'E', text: `grub-install current /dev/sda1` },
+    ],
+    correctAnswers: ["B"],
+    explanation: '',
+  },
+  {
+    id: 65,
+    type: 'multiple-choice',
+    text: `Which of the following files are found in the /boot/ filesystem? (Choose two.)`,
+    options: [
+      { label: 'A', text: `Linux kernel images` },
+      { label: 'B', text: `Bash shell binaries` },
+      { label: 'C', text: `systemd target and service units` },
+      { label: 'D', text: `Initial ramdisk images` },
+      { label: 'E', text: `fsck binaries` },
+    ],
+    correctAnswers: ["A", "D"],
+    explanation: '',
+  },
+  {
+    id: 66,
+    type: 'single-choice',
+    text: `Which file defines the network locations from where the Debian package manager downloads software packages?`,
+    options: [
+      { label: 'A', text: `/etc/dpkg/dpkg.cfg` },
+      { label: 'B', text: `/etc/apt/apt.conf.d` },
+      { label: 'C', text: `/etc/apt/apt.conf` },
+      { label: 'D', text: `/etc/dpkg/dselect.cfg` },
+      { label: 'E', text: `/etc/apt/sources.list` },
+    ],
+    correctAnswers: ["E"],
+    explanation: '',
+  },
+  {
+    id: 67,
+    type: 'single-choice',
+    text: `When removing a package on a system using dpkg package management, which dpkg option ensures configuration files are removed as well?`,
+    options: [
+      { label: 'A', text: `--clean` },
+      { label: 'B', text: `--purge` },
+      { label: 'C', text: `--vacuum` },
+      { label: 'D', text: `--remove` },
+      { label: 'E', text: `--declare` },
+    ],
+    correctAnswers: ["B"],
+    explanation: '',
+  },
+  {
+    id: 68,
+    type: 'multiple-choice',
+    text: `Which of the following statements are correct when comparing Linux containers with traditional virtual machines (e.g. LXC vs. KVM)? (Choose three.)`,
+    options: [
+      { label: 'A', text: `Containers are a lightweight virtualization method where the kernel controls process isolation and resource management.` },
+      { label: 'B', text: `Fully virtualized machines can run any operating system for a specific hardware architecture within the virtual machine.` },
+      { label: 'C', text: `Containers are completely decoupled from the host system’s physical hardware and can only use emulated virtual hardware devices.` },
+      { label: 'D', text: `The guest environment for fully virtualized machines is created by a hypervisor which provides virtual and emulated hardware devices.` },
+      { label: 'E', text: `Containers on the same host can use different operating systems, as the container hypervisor creates separate kernel execution.` },
+    ],
+    correctAnswers: ["A", "B", "D"],
+    explanation: '',
+  },
+  {
+    id: 69,
+    type: 'single-choice',
+    text: `The installation of a local Debian package failed due to unsatisfied dependencies. Which of the following commands installs missing dependencies and completes the interrupted package installation?`,
+    options: [
+      { label: 'A', text: `dpkg --fix --all` },
+      { label: 'B', text: `apt-get autoinstall` },
+      { label: 'C', text: `dpkg-reconfigure --all` },
+      { label: 'D', text: `apt-get all` },
+      { label: 'E', text: `apt-get install -f` },
+    ],
+    correctAnswers: ["E"],
+    explanation: '',
+  },
+  {
+    id: 70,
+    type: 'single-choice',
+    text: `Which of the following commands lists all currently installed packages when using RPM package management?`,
+    options: [
+      { label: 'A', text: `yum --query --all` },
+      { label: 'B', text: `yum --list --installed` },
+      { label: 'C', text: `rpm --query --list` },
+      { label: 'D', text: `rpm --list --installed` },
+      { label: 'E', text: `rpm --query --all` },
+    ],
+    correctAnswers: ["E"],
+    explanation: '',
+  },
+  {
+    id: 71,
+    type: 'multiple-choice',
+    text: `Which of the following commands are valid in the GRUB 2 configuration file? (Choose two.)`,
+    options: [
+      { label: 'A', text: `menuentry` },
+      { label: 'B', text: `uefi` },
+      { label: 'C', text: `pxe-ifconfig` },
+      { label: 'D', text: `insmod` },
+      { label: 'E', text: `kpartx` },
+    ],
+    correctAnswers: ["A", "D"],
+    explanation: '',
+  },
+  {
+    id: 72,
+    type: 'single-choice',
+    text: `What is the purpose of the ldd command?`,
+    options: [
+      { label: 'A', text: `It lists which shared libraries a binary needs to run.` },
+      { label: 'B', text: `It installs and updates installed shared libraries.` },
+      { label: 'C', text: `It turns a dynamically linked binary into a static binary.` },
+      { label: 'D', text: `It defines which version of a library should be used by default.` },
+      { label: 'E', text: `It runs a binary with an alternate library search path.` },
+    ],
+    correctAnswers: ["A"],
+    explanation: '',
+  },
+  {
+    id: 73,
+    type: 'multiple-choice',
+    text: `What can the Logical Volume Manager (LVM) be used for? (Choose three.)`,
+    options: [
+      { label: 'A', text: `To create snapshots.` },
+      { label: 'B', text: `To dynamically change the size of logical volumes.` },
+      { label: 'C', text: `To dynamically create or delete logical volumes.` },
+      { label: 'D', text: `To create RAID 9 arrays.` },
+      { label: 'E', text: `To encrypt logical volumes.` },
+    ],
+    correctAnswers: ["A", "B", "C"],
+    explanation: '',
+  },
+  {
+    id: 74,
+    type: 'multiple-choice',
+    text: `What are the main differences between GPT and MBR partition tables regarding maximum number and size of partitions? (Choose two.)`,
+    options: [
+      { label: 'A', text: `MBR can handle partition sizes up to 4 TB, whereas GPT supports partition sizes up to 128 ZB.` },
+      { label: 'B', text: `By default, GPT can manage up to 128 partitions while MBR only supports four primary partitions.` },
+      { label: 'C', text: `By default, GPT can manage up to 64 partitions while MBR only supports 16 primary partitions.` },
+      { label: 'D', text: `MBR can handle partition sizes up to 2.2 TB, whereas GPT supports sizes up to 9.4 ZB.` },
+      { label: 'E', text: `Both GPT and MBR support up to four primary partitions, each with up to 4096 TB.` },
+    ],
+    correctAnswers: ["B", "D"],
+    explanation: '',
+  },
+  {
+    id: 75,
+    type: 'multiple-choice',
+    text: `A backup software heavily uses hard links between files which have not been changed in between two backup runs. Which benefits are realized due to these hard links? (Choose two.)`,
+    options: [
+      { label: 'A', text: `The old backups can be moved to slow backup media, such as tapes, while still serving as hard link target in new backups.` },
+      { label: 'B', text: `The backup runs faster because hard links are asynchronous operations, postponing the copy operation to a later point in time.` },
+      { label: 'C', text: `The backup is guaranteed to be uncharged because a hard linked file cannot be modified after its creation.` },
+      { label: 'D', text: `The backup consumes less space because the hard links point to the same data on disk instead of storing redundant copies.` },
+      { label: 'E', text: `The backup runs faster because, instead of copying the data of each file, hard links only change file system meta data.` },
+    ],
+    correctAnswers: ["D", "E"],
+    explanation: '',
+  },
+  {
+    id: 76,
+    type: 'fill-in',
+    text: `Which file from the /proc/ filesystem contains a list of all currently mounted devices?`,
+    correctInput: `/proc/mounts`,
+    explanation: '',
+  },
+  {
+    id: 77,
+    type: 'single-choice',
+    text: `How many fields are in a syntactically correct line of /etc/fstab?`,
+    options: [
+      { label: 'A', text: `3` },
+      { label: 'B', text: `4` },
+      { label: 'C', text: `5` },
+      { label: 'D', text: `6` },
+      { label: 'E', text: `7` },
+    ],
+    correctAnswers: ["D"],
+    explanation: '',
+  },
+  {
+    id: 78,
+    type: 'multiple-choice',
+    text: `Running chmod 640 filea.txt as a regular user doesn’t update filea.txt’s permission. What might be a reason why chmod cannot modify the permissions? (Choose two.)`,
+    options: [
+      { label: 'A', text: `filea.txt is owned by another user and a regular user cannot change the permissions of another user’s file.` },
+      { label: 'B', text: `filea.txt is a symbolic link whose permissions are a fixed value which cannot be changed.` },
+      { label: 'C', text: `filea.txt has the sticky bit set and a regular user cannot remove this permission.` },
+      { label: 'D', text: `filea.txt is a hard link whose permissions are inherited from the target and cannot be set directly.` },
+      { label: 'E', text: `filea.txt has the SetUID bit set which imposes the restriction that only the root user can make changes to the file.` },
+    ],
+    correctAnswers: ["A", "B"],
+    explanation: '',
+  },
+  {
+    id: 79,
+    type: 'multiple-choice',
+    text: `Which of the following Linux filesystems preallocate a fixed number of inodes when creating a new filesystem instead of generating them as needed? (Choose two.)`,
+    options: [
+      { label: 'A', text: `JFS` },
+      { label: 'B', text: `ext3` },
+      { label: 'C', text: `XFS` },
+      { label: 'D', text: `ext2` },
+      { label: 'E', text: `procfs` },
+    ],
+    correctAnswers: ["B", "D"],
+    explanation: '',
+  },
+  {
+    id: 80,
+    type: 'single-choice',
+    text: `Which of the following commands sets the SetUID permission on the executable /bin/foo?`,
+    options: [
+      { label: 'A', text: `chmod 4755 /bin/foo` },
+      { label: 'B', text: `chmod 1755 /bin/foo` },
+      { label: 'C', text: `chmod u-s /bin/foo` },
+      { label: 'D', text: `chmod 755+s /bin/foo` },
+      { label: 'E', text: `chmod 2755 /bin/foo` },
+    ],
+    correctAnswers: ["A"],
+    explanation: '',
+  },
+  {
+    id: 81,
+    type: 'multiple-choice',
+    text: `Which of the following commands can be used to display the inode number of a given file? (Choose two.)`,
+    options: [
+      { label: 'A', text: `inode` },
+      { label: 'B', text: `ln` },
+      { label: 'C', text: `ls` },
+      { label: 'D', text: `cp` },
+      { label: 'E', text: `stat` },
+    ],
+    correctAnswers: ["C", "E"],
+    explanation: '',
+  },
+  {
+    id: 82,
+    type: 'single-choice',
+    text: `Which of the following settings for umask ensures that new files have the default permissions -rw-r-----?`,
+    options: [
+      { label: 'A', text: `0017` },
+      { label: 'B', text: `0640` },
+      { label: 'C', text: `0038` },
+      { label: 'D', text: `0227` },
+      { label: 'E', text: `0027` },
+    ],
+    correctAnswers: ["E"],
+    explanation: '',
+  },
+  {
+    id: 83,
+    type: 'single-choice',
+    text: `After a power outage, the XFS file system of /dev/sda3 is inconsistent. How can the existing file system errors be fixed?`,
+    options: [
+      { label: 'A', text: `By using mount -f to force a mount of the file system` },
+      { label: 'B', text: `By running xfsck on the file system` },
+      { label: 'C', text: `By mounting the file system with the option xfs_repair` },
+      { label: 'D', text: `By running xfsadmin repairon the file system` },
+      { label: 'E', text: `By running xfs_repair on the file system` },
+    ],
+    correctAnswers: ["E"],
+    explanation: '',
+  },
+  {
+    id: 84,
+    type: 'single-choice',
+    text: `Which of the following properties of an existing file changes when a hard link pointing to that file is created?`,
+    options: [
+      { label: 'A', text: `File size` },
+      { label: 'B', text: `Link count` },
+      { label: 'C', text: `Modify timestamp` },
+      { label: 'D', text: `Inode number` },
+      { label: 'E', text: `Permissions` },
+    ],
+    correctAnswers: ["B"],
+    explanation: '',
+  },
+  {
+    id: 85,
+    type: 'fill-in',
+    text: `Following the Filesystem Hierarchy Standard (FHS), where should binaries that have been compiled by the system administrator be placed in order to be made available to all users on the system?`,
+    correctInput: `/usr/local/bin`,
+    explanation: '',
+  },
+  {
+    id: 86,
+    type: 'single-choice',
+    text: `Which of the following commands show how the shell handles a specific command?`,
+    options: [
+      { label: 'A', text: `where` },
+      { label: 'B', text: `type` },
+      { label: 'C', text: `stat` },
+      { label: 'D', text: `case` },
+      { label: 'E', text: `fileinfo` },
+    ],
+    correctAnswers: ["B"],
+    explanation: '',
+  },
+  {
+    id: 87,
+    type: 'single-choice',
+    text: `When in Normal mode in vi, which character can be used to begin a reverse search of the text?`,
+    options: [
+      { label: 'A', text: `r` },
+      { label: 'B', text: `/` },
+      { label: 'C', text: `F` },
+      { label: 'D', text: `?` },
+      { label: 'E', text: `s` },
+    ],
+    correctAnswers: ["D"],
+    explanation: '',
+  },
+  {
+    id: 88,
+    type: 'single-choice',
+    text: `Which of the following commands displays the manual page command from section 1?`,
+    options: [
+      { label: 'A', text: `man command(1)` },
+      { label: 'B', text: `man command@1` },
+      { label: 'C', text: `man 1 command` },
+      { label: 'D', text: `man 1.command` },
+      { label: 'E', text: `man -s 1 command` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 89,
+    type: 'single-choice',
+    text: `Which of the following commands creates or, in case it already exists, overwrites a file called data with the output of ls?`,
+    options: [
+      { label: 'A', text: `ls 3> data` },
+      { label: 'B', text: `ls >& data` },
+      { label: 'C', text: `ls > data` },
+      { label: 'D', text: `ls >> data` },
+      { label: 'E', text: `ls >>> data` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 90,
+    type: 'single-choice',
+    text: `Which of the following commands is used to change options and positional parameters within a running Bash shell?`,
+    options: [
+      { label: 'A', text: `history` },
+      { label: 'B', text: `setsh` },
+      { label: 'C', text: `bashconf` },
+      { label: 'D', text: `set` },
+      { label: 'E', text: `envsetup` },
+    ],
+    correctAnswers: ["D"],
+    explanation: '',
+  },
+  {
+    id: 91,
+    type: 'multiple-choice',
+    text: `Which of the following commands display the IDs of all processes owned by root? (Choose two.)`,
+    options: [
+      { label: 'A', text: `pgrep -c root` },
+      { label: 'B', text: `pgrep -u root` },
+      { label: 'C', text: `pgrep -f root` },
+      { label: 'D', text: `pgrep -U 0` },
+      { label: 'E', text: `pgrep -c 0` },
+    ],
+    correctAnswers: ["B", "D"],
+    explanation: '',
+  },
+  {
+    id: 92,
+    type: 'multiple-choice',
+    text: `Which of the following sequences in the vi editor saves the opened document and exits the editor? (Choose two.)`,
+    options: [
+      { label: 'A', text: `Ctrl XX` },
+      { label: 'B', text: `Ctrl :W` },
+      { label: 'C', text: `Esc zz` },
+      { label: 'D', text: `Esc :wq` },
+      { label: 'E', text: `Esc ZZ` },
+    ],
+    correctAnswers: ["D", "E"],
+    explanation: '',
+  },
+  {
+    id: 93,
+    type: 'single-choice',
+    text: `What is the effect of the -v option for the grep command?`,
+    options: [
+      { label: 'A', text: `It enables color to highlight matching parts.` },
+      { label: 'B', text: `It shows the command’s version information.` },
+      { label: 'C', text: `It only outputs non-matching lines.` },
+      { label: 'D', text: `It changes the output order showing the last matching line first.` },
+      { label: 'E', text: `It outputs all lines and prefixes matching lines with a+.` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 94,
+    type: 'multiple-choice',
+    text: `Which of the following tools can show the complete path of an executable file that the current shell would execute when starting a command without specifying its complete path? (Choose two.)`,
+    options: [
+      { label: 'A', text: `find` },
+      { label: 'B', text: `pwd` },
+      { label: 'C', text: `which` },
+      { label: 'D', text: `locate` },
+      { label: 'E', text: `type` },
+    ],
+    correctAnswers: ["C", "E"],
+    explanation: '',
+  },
+  {
+    id: 95,
+    type: 'single-choice',
+    text: `Which of the following signals is sent to a process when the key combination Ctrl+Z is pressed on the keyboard?`,
+    options: [
+      { label: 'A', text: `SIGTERM` },
+      { label: 'B', text: `SIGCONT` },
+      { label: 'C', text: `SIGSTOP` },
+      { label: 'D', text: `SIGKILL` },
+      { label: 'E', text: `SIGINT` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 96,
+    type: 'single-choice',
+    text: `What is the output when the regular expression 's/[ABC][abc]/xx/' is applied to the following string? ABCabc`,
+    options: [
+      { label: 'A', text: `ABxxbc` },
+      { label: 'B', text: `xxCxxc` },
+      { label: 'C', text: `xxxxxx` },
+      { label: 'D', text: `ABCabc` },
+      { label: 'E', text: `Axxaxx` },
+    ],
+    correctAnswers: ["A"],
+    explanation: '',
+  },
+  {
+    id: 97,
+    type: 'multiple-choice',
+    text: `Which of the following commands print the current working directory when using a Bash shell? (Choose two.)`,
+    options: [
+      { label: 'A', text: `echo "\${PWD}"` },
+      { label: 'B', text: `echo "\${WD}"` },
+      { label: 'C', text: `printwd` },
+      { label: 'D', text: `pwd` },
+      { label: 'E', text: `echo "\${pwd}"` },
+    ],
+    correctAnswers: ["A", "D"],
+    explanation: '',
+  },
+  {
+    id: 98,
+    type: 'single-choice',
+    text: `Which of the following commands outputs test to the shell? ++++++++++++++++++++++++++++++++++++++++++++++++++`,
+    options: [
+      { label: 'A', text: `cat <!EOT test EOT` },
+      { label: 'B', text: `cat <|EOT` },
+      { label: 'C', text: `cat !<EOT` },
+      { label: 'D', text: `cat &<EOT` },
+      { label: 'E', text: `cat <<EOT` },
+    ],
+    correctAnswers: ["E"],
+    explanation: '',
+  },
+  {
+    id: 99,
+    type: 'single-choice',
+    text: `What is the default nice level when a process is started using the nice command?`,
+    options: [
+      { label: 'A', text: `-10` },
+      { label: 'B', text: `0` },
+      { label: 'C', text: `10` },
+      { label: 'D', text: `15` },
+      { label: 'E', text: `20` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 100,
+    type: 'single-choice',
+    text: `A user accidentally created the subdirectory \\dir in his home directory. Which of the following commands will remove that directory?`,
+    options: [
+      { label: 'A', text: `rmdir ~/\\\\dir` },
+      { label: 'B', text: `rmdir "~/\\dir"` },
+      { label: 'C', text: `rmdir ~/’dir’` },
+      { label: 'D', text: `rmdir ~/\\dir` },
+      { label: 'E', text: `rmdir '~/\\dir’` },
+    ],
+    correctAnswers: ["A"],
+    explanation: '',
+  },
+  {
+    id: 101,
+    type: 'single-choice',
+    text: `Which of the following commands can perform searches on file contents using regular expressions?`,
+    options: [
+      { label: 'A', text: `find` },
+      { label: 'B', text: `locate` },
+      { label: 'C', text: `grep` },
+      { label: 'D', text: `reggrep` },
+      { label: 'E', text: `pgrep` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 102,
+    type: 'single-choice',
+    text: `In a nested directory structure, which find command line option would be used to restrict the command to searching down a particular number of subdirectories?`,
+    options: [
+      { label: 'A', text: `-maxdepth` },
+      { label: 'B', text: `-dirmax` },
+      { label: 'C', text: `-maxlevels` },
+      { label: 'D', text: `-s` },
+      { label: 'E', text: `-n` },
+    ],
+    correctAnswers: ["A"],
+    explanation: '',
+  },
+  {
+    id: 103,
+    type: 'single-choice',
+    text: `Which of the following commands determines a file’s format by using a definition database file which contains information about all common file types?`,
+    options: [
+      { label: 'A', text: `type` },
+      { label: 'B', text: `file` },
+      { label: 'C', text: `magic` },
+      { label: 'D', text: `pmagic` },
+      { label: 'E', text: `hash` },
+    ],
+    correctAnswers: ["B"],
+    explanation: '',
+  },
+  {
+    id: 104,
+    type: 'single-choice',
+    text: `Which of the following commands generates a list of user names from /etc/passwd along with their login shell?`,
+    options: [
+      { label: 'A', text: `column -s : 1,7 /etc/passwd` },
+      { label: 'B', text: `chop -c 1,7 /etc/passwd` },
+      { label: 'C', text: `colrm 1,7 /etc/passwd` },
+      { label: 'D', text: `sort -t: -k1,7 /etc/passwd` },
+      { label: 'E', text: `cut -d: -f1,7 /etc/passwd` },
+    ],
+    correctAnswers: ["E"],
+    explanation: '',
+  },
+  {
+    id: 105,
+    type: 'single-choice',
+    text: `If the gzip compressed tar archive texts.tgz contains the files a.txt and b.txt, which files will be present in the current directory after running gunzip texts.tgz?`,
+    options: [
+      { label: 'A', text: `Only a.txt, b.txt, and texts.tgz` },
+      { label: 'B', text: `Only texts.tar and texts.tgz` },
+      { label: 'C', text: `Only a.txt.gz and b.txt.gz` },
+      { label: 'D', text: `Only a.txt and b.txt` },
+      { label: 'E', text: `Only texts.tar` },
+    ],
+    correctAnswers: ["E"],
+    explanation: '',
+  },
+  {
+    id: 106,
+    type: 'single-choice',
+    text: `In the vi editor, how can commands such as moving the cursor or copying lines into the buffer be issued multiple times or applied to multiple rows?`,
+    options: [
+      { label: 'A', text: `By using the command :repeat followed by the number and the command` },
+      { label: 'B', text: `By specifying the number right in front of a command such as 4l or 2yj.` },
+      { label: 'C', text: `By selecting all affected lines using the shit and cursor keys before applying the command.` },
+      { label: 'D', text: `By issuing a command such as :set repetition=4 with repeats every subsequent command 4 times.` },
+      { label: 'E', text: `By specifying the number after a command such as l4 or yj2 followed by escape.` },
+    ],
+    correctAnswers: ["B"],
+    explanation: '',
+  },
+  {
+    id: 107,
+    type: 'single-choice',
+    text: `Which of the following statements is correct for a command ending with an & character?`,
+    options: [
+      { label: 'A', text: `The command’s output is redirected to /dev/null.` },
+      { label: 'B', text: `The command is run in background of the current shell.` },
+      { label: 'C', text: `The command’s output is executed by the shell.` },
+      { label: 'D', text: `The command is run as a direct child of the init process.` },
+      { label: 'E', text: `The command’s input is read from /dev/null.` },
+    ],
+    correctAnswers: ["B"],
+    explanation: '',
+  },
+  {
+    id: 108,
+    type: 'single-choice',
+    text: `Which of the following commands reads a file and creates separate chunks of a given size from the file’s contents?`,
+    options: [
+      { label: 'A', text: `ar` },
+      { label: 'B', text: `cat` },
+      { label: 'C', text: `break` },
+      { label: 'D', text: `split` },
+      { label: 'E', text: `parted` },
+    ],
+    correctAnswers: ["D"],
+    explanation: '',
+  },
+  {
+    id: 109,
+    type: 'single-choice',
+    text: `What is the purpose of the xargs command?`,
+    options: [
+      { label: 'A', text: `It passes arguments to an X server.` },
+      { label: 'B', text: `It repeats the execution of a command using different parameters for each invocation.` },
+      { label: 'C', text: `It reads standard input and builds up commands to execute.` },
+      { label: 'D', text: `It asks a question, graphically, and returns the answer to the shell.` },
+      { label: 'E', text: `It allows specifying long options (like --help) for commands that normally only accept short options (like -h)` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 110,
+    type: 'fill-in',
+    text: `Which command displays a list of all background tasks running in the current shell?`,
+    correctInput: `jobs`,
+    explanation: '',
+  },
+  {
+    id: 111,
+    type: 'fill-in',
+    text: `Which command is used to change the priority of an already running process?`,
+    correctInput: `renice`,
+    explanation: '',
+  },
+  {
+    id: 112,
+    type: 'single-choice',
+    text: `In Bash, inserting 1>&2 after a command redirects…`,
+    options: [
+      { label: 'A', text: `…standard error to standard input.` },
+      { label: 'B', text: `…standard output to standard error.` },
+      { label: 'C', text: `…standard input to standard error.` },
+      { label: 'D', text: `…standard error to standard output.` },
+      { label: 'E', text: `…standard output to standard input.` },
+    ],
+    correctAnswers: ["B"],
+    explanation: '',
+  },
+  {
+    id: 113,
+    type: 'single-choice',
+    text: `When booting from the hard disk, a computer successfully loads the Linux kernel and initramfs but hangs during the subsequent startup tasks. The system is booted using a Linux based rescue CD to investigate the problem. Which of the following methods helps to identify the root cause of the problem?`,
+    options: [
+      { label: 'A', text: `Using the dmesg command from the rescue CD’s shell to view the original system’s boot logs.` },
+      { label: 'B', text: `Investigating the file /proc/kmsg on the computer’s hard disk for possible errors.` },
+      { label: 'C', text: `Investigating the files in /var/log on the computer’s hard disk for possible errors.` },
+      { label: 'D', text: `Using chroot to switch to the file system on the hard disk and use dmesg to view the logs.` },
+      { label: 'E', text: `Rebooting again from the hard drive since the system successfully booted from the rescue CD.` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 114,
+    type: 'single-choice',
+    text: `Where is the bootloader stored on the hard disk of a UEFI system?`,
+    options: [
+      { label: 'A', text: `In the EFI Boot Record (EBR).` },
+      { label: 'B', text: `In the Master Boot Record (MBR).` },
+      { label: 'C', text: `On the EFI System Partition (ESP).` },
+      { label: 'D', text: `On the partition labeled boot.` },
+      { label: 'E', text: `On the partition number 127.` },
+    ],
+    correctAnswers: ["C"],
+    explanation: '',
+  },
+  {
+    id: 115,
+    type: 'single-choice',
+    text: `What is the correct way to set the default systemd boot target to multi-user?`,
+    options: [
+      { label: 'A', text: `systemctl isolate multi-user.target` },
+      { label: 'B', text: `systemctl set-runlevel multi-user.target` },
+      { label: 'C', text: `systemctl set-boot multi-user.target` },
+      { label: 'D', text: `systemctl set-default multi-user.target` },
+      { label: 'E', text: `systemctl boot -p multi-user.target` },
+    ],
+    correctAnswers: ["D"],
+    explanation: '',
+  },
+  {
+    id: 116,
+    type: 'multiple-choice',
+    text: `Which of the following statements are correct about the initial RAM disk involved in the boot process of Linux? (Choose two.)`,
+    options: [
+      { label: 'A', text: `An initramfs is a compressed file system archive, which can be unpacked to examine its contents.` },
+      { label: 'B', text: `An initramfs file contains the MBR, the bootloader and the Linux kernel.` },
+      { label: 'C', text: `After a successful boot, the initramfs contents are available in /run/initramfs/.` },
+      { label: 'D', text: `The kernel uses the initramfs temporarily before accessing the real root file system.` },
+      { label: 'E', text: `An initramfs does not depend on a specific kernel version and is not changed after the initial installation.` },
+    ],
+    correctAnswers: ["A", "D"],
+    explanation: '',
+  },
+  {
+    id: 117,
+    type: 'single-choice',
+    text: `Which of the following commands loads a kernel module along with any required dependency modules?`,
+    options: [
+      { label: 'A', text: `depmod` },
+      { label: 'B', text: `modprobe` },
+      { label: 'C', text: `module_install` },
+      { label: 'D', text: `insmod` },
+      { label: 'E', text: `loadmod` },
+    ],
+    correctAnswers: ["B"],
+    explanation: '',
+  },
+  {
+    id: 118,
+    type: 'multiple-choice',
+    text: `What information can the lspci command display about the system hardware? (Choose three.)`,
+    options: [
+      { label: 'A', text: `System battery type` },
+      { label: 'B', text: `Device IRQ settings` },
+      { label: 'C', text: `PCI bus speed` },
+      { label: 'D', text: `Ethernet MAC address` },
+      { label: 'E', text: `Device vendor identification` },
+    ],
+    correctAnswers: ["B", "C", "E"],
+    explanation: '',
+  },
+  {
+    id: 119,
+    type: 'fill-in',
+    text: `Which System V init configuration file is commonly used to set the default run level?`,
+    correctInput: `/etc/inittab`,
+    explanation: '',
+  },
+  {
+    id: 120,
+    type: 'multiple-choice',
+    text: `Given the following two symbolic links in a System V init configuration: /etc/rc1.d/K01apache2 /etc/rc2.d/S02apache2 When are the scripts executed that are referenced by these links? (Choose two.)`,
+    options: [
+      { label: 'A', text: `S02apache2 is run when runlevel 2 is entered.` },
+      { label: 'B', text: `S02apache2 is run when runlevel 2 is left.` },
+      { label: 'C', text: `K01apache2 is never run because K indicates a deactivated service.` },
+      { label: 'D', text: `Both S02apache2 and K01apache2 are run during a system shutdown.` },
+      { label: 'E', text: `K01apache2 is run when runlevel 1 is entered.` },
+    ],
+    correctAnswers: ["A", "E"],
+    explanation: '',
+  },
 ];
-
-
