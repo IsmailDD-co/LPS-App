@@ -191,6 +191,11 @@
 
         <!-- Navigation -->
         <div class="q-nav">
+          <button class="nav-btn"
+                  (click)="goFirst()"
+                  [disabled]="currentIndex === 0">
+                  Erste
+                </button>
           <button class="nav-btn" (click)="prev()" [disabled]="currentIndex === 0">
             Zurück
           </button>
@@ -204,6 +209,11 @@
               Weiter
             </button>
           }
+          <button class="nav-btn"
+                  (click)="goLast()"
+                  [disabled]="currentIndex === sessionQuestions.length - 1">
+                Letzte
+          </button>
         </div>
 
       </div>

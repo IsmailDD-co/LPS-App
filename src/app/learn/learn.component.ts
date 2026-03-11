@@ -72,18 +72,25 @@ export class LearnComponent implements OnInit {
   }
 
   // ── Navigasyon ────────────────────────────
+  goFirst(): void {
+    this.currentIndex = 0;
+    this.syncQuestionState(); 
+  }
   next(): void {
     if (this.currentIndex < this.sessionQuestions.length - 1) {
       this.currentIndex++;
       this.syncQuestionState();
     }
   }
-
   prev(): void {
     if (this.currentIndex > 0) {
       this.currentIndex--;
       this.syncQuestionState();
     }
+  }
+  goLast(): void {
+    this.currentIndex = this.sessionQuestions.length - 1;
+    this.syncQuestionState();
   }
 
   /**
