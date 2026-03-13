@@ -1,12 +1,12 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { DataService } from '../shared/services/data.service';
 import { Question } from '../shared/models/question.model';
 
 
 @Component({
   selector: 'app-exam',
-  imports: [CommonModule ],
+  imports: [],
   templateUrl: './exam.component.html',
   styleUrl: './exam.component.css'
 })

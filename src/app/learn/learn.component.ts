@@ -1,5 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms'; // fill-in için [(ngModel)] gerekli
 import { DataService } from '../shared/services/data.service';
 import { Question, QuestionType } from '../shared/models/question.model';
@@ -7,7 +7,7 @@ import { Question, QuestionType } from '../shared/models/question.model';
 @Component({
   selector: 'app-learn',
   standalone: true,
-  imports: [CommonModule, FormsModule], // FormsModule eklendi
+  imports: [FormsModule], // FormsModule eklendi
   templateUrl: './learn.component.html',
   styleUrl: './learn.component.css',
 })

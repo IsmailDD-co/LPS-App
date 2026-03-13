@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { DataService } from '../shared/services/data.service';
 import { Question } from '../shared/models/question.model';
@@ -7,7 +7,7 @@ import { Question } from '../shared/models/question.model';
 @Component({
   selector: 'app-catalog',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule],
   templateUrl: './catalog.component.html',
   styleUrls: ['./catalog.component.css']
 })
