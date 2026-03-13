@@ -1,0 +1,335 @@
+/* ── Konteyner ve Genel Yapı ─────────────────────── */
+.lps-wrap {
+  min-height: 100vh;
+  background: #f5f6f8;
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+}
+
+/* ── Başlangıç Ekranı ────────────────────────────── */
+.start-screen {
+  width: 100%;
+  max-width: 560px;
+}
+
+.start-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #2563eb;
+  margin-bottom: 0.6rem;
+}
+
+.sub {
+  color: #5a6070;
+  font-size: 0.95rem;
+}
+
+/* ── Mod Listesi ─────────────────────────────────── */
+.mode-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mode-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1.5px solid #e2e5ea;
+  border-radius: 12px;
+  padding: 1.8rem 1.8rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  text-align: left;
+}
+
+.mode-item:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.mode-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mode-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #1a1d23;
+}
+
+.mode-desc {
+  font-size: 0.85rem;
+  color: #5a6070;
+}
+
+.mode-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+/* ── Sınav Ekranı ────────────────────────────────── */
+.question-screen {
+  width: 100%;
+  max-width: 640px;
+}
+
+.q-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.error-badge {
+  background: #ffffff;
+  border: 1px solid #e2e5ea;
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #5a6070;
+  transition: all 0.3s ease;
+}
+
+.error-badge.danger {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+  animation: pulse 1.5s infinite;
+}
+
+.q-pos {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: #9099a8;
+}
+
+.q-score {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #9099a8;
+}
+
+/* ── Soru Kartı ──────────────────────────────────── */
+.q-card {
+  background: #ffffff;
+  border: 1px solid #e2e5ea;
+  border-radius: 12px;
+  padding: 2.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.q-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #1a1d23;
+  margin-bottom: 2rem;
+}
+
+/* ── Seçenekler ──────────────────────────────────── */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #f9fafb;
+  border: 1.5px solid #e2e5ea;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+  font-family: inherit;
+  width: 100%;
+}
+
+.option:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.option.opt-selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.opt-label {
+  width: 1.8rem;
+  height: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid #c8cdd6;
+  border-radius: 50%;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.option.opt-selected .opt-label {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+/* ── Navigasyon ──────────────────────────────────── */
+.q-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.nav-btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  border: 1px solid #e2e5ea;
+  background: white;
+}
+
+.nav-btn.primary {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.nav-btn.primary:hover {
+  background: #1d4ed8;
+}
+
+/* ── Sonuç Ekranı ────────────────────────────────── */
+.result-screen {
+  width: 100%;
+  max-width: 480px;
+}
+
+.result-card {
+  background: #ffffff;
+  border: 1px solid #e2e5ea;
+  border-radius: 16px;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.result-card.border-failed {
+  border: 2px solid #dc2626;
+  box-shadow: 0 10px 15px -3px rgba(220, 38, 38, 0.1);
+}
+
+.fail-banner {
+  background: #dc2626;
+  color: white;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+}
+
+.score-display {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #1a1d23;
+  font-family: 'JetBrains Mono', monospace;
+  margin: 1rem 0;
+}
+
+.score-num {
+  color: #1a1d23;
+}
+
+.score-pct {
+  font-size: 2rem;
+  color: #5a6070;
+}
+
+.stats {
+  display: flex;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.stat {
+  flex: 1;
+  padding: 1rem;
+  border-radius: 10px;
+  background: #f9fafb;
+  border: 1px solid #e2e5ea;
+}
+
+.stat-val {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.stat-key {
+  display: block;
+  font-size: 0.8rem;
+  color: #5a6070;
+  margin-top: 0.25rem;
+}
+
+.stat-ok .stat-val { color: #16a34a; }
+.stat-err .stat-val { color: #dc2626; }
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ── Animasyonlar ────────────────────────────────── */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); box-shadow: 0 0 15px rgba(220, 38, 38, 0.2); }
+  100% { transform: scale(1); }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 480px) {
+  .q-card { padding: 1.5rem 1rem; }
+  .score-display { font-size: 2.5rem; }
+}

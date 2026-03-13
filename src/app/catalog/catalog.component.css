@@ -1,16 +1,111 @@
+.catalog-wrap {
+  padding: 2rem 1rem;
+  background: #f5f6f8;
+  min-height: 100vh;
+}
+
 .catalog-container {
-  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.questions-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 15px;
+.catalog-header {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: #f4f5f7;
+}
+.search-box {
+  position: relative;
+  margin: 2rem 0;
+}
+.search-box input {
+  width: 95%;
+  padding: 1rem 1rem 1rem 3rem;
+  border: 2px solid #e2e5ea;
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
 }
 
-.question-card {
-  border: 1px solid #ddd;
-  padding: 15px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+.search-box input:focus {
+  border-color: #0a0a0a;
+}
+
+.question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.question-item {
+  background: white;
+  border: 1px solid #e2e5ea;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.question-summary {
+  padding: 1.8rem 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.question-summary:hover {
+  background: #fcfcfd;
+}
+
+.q-id {
+  font-family: 'JetBrains Mono', monospace;
+  color: #2563eb;
+  font-weight: bold;
+}
+
+.q-title-text {
+  flex: 1;
+  font-weight: 500;
+  color: #344054;
+}
+.question-detail {
+  padding: 1.5rem;
+  border-top: 1px solid #f2f4f7;
+  background: #f9fafb;
+}
+
+.opt-row {
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  margin-bottom: 0.25rem;
+}
+
+.opt-row.is-correct {
+  background: #ecfdf5;
+  color: #047857;
+  font-weight: 500;
+}
+
+.explanation-preview {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed #d0d5dd;
+}
+
+.explanation-preview p {
+  color: #667085;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
 }

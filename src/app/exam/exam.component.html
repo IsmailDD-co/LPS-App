@@ -1,0 +1,100 @@
+<div class="lps-wrap">
+
+  @if (!started && !isFinished) {
+    <div class="start-screen fade-in">
+      <div class="start-header">
+        <p class="label">Prüfungsmodus</p>
+        <h1>Simulation starten</h1>
+        <p class="sub">Achtung: Bei 8 Fehlern wird die Prüfung sofort beendet</p>
+      </div>
+      <div class="mode-list">
+        <button class="mode-item" (click)="startexam('partial')">
+          <div class="mode-left">
+            <span class="mode-title">Teilprüfung</span>
+            <span class="mode-desc">60 zufällige Fragen</span>
+          </div>
+          <span class="mode-count">60</span>
+        </button>
+        <button class="mode-item" (click)="startexam('full')">
+          <div class="mode-left">
+            <span class="mode-title">Gesamtprüfung</span>
+            <span class="mode-desc">Alle Fragen in zufälliger Reihenfolge</span>
+          </div>
+          <span class="mode-count">120</span>
+        </button>
+      </div>
+    </div>
+  }
+
+  @if (started && !isFinished) {
+    <div class="question-screen fade-in">
+      <header class="q-header">
+        <div class="error-badge" [class.danger]="wrongCount >= 5">
+          Fehler: {{ wrongCount }} / {{ maxErrors }}
+        </div>
+        <span class="q-pos">{{ currentIndex + 1 }} / {{ examQuestions.length }}</span>
+        <span class="q-score">Punktestand: {{ scorePercent }}%</span>
+      </header>
+
+      <div class="q-card">
+        <h2 class="q-text">{{ examQuestions[currentIndex].text }}</h2>
+
+        <div class="options">
+          @for (opt of examQuestions[currentIndex].options; track opt.label) {
+            <button
+              class="option"
+              [class.opt-selected]="(userAnswers[examQuestions[currentIndex].id] || []).includes(opt.label)"
+              (click)="onSelect(opt.label)">
+              <span class="opt-label">{{ opt.label }}</span>
+              <span class="opt-text">{{ opt.text }}</span>
+            </button>
+          }
+        </div>
+
+        <div class="q-nav">
+          <button class="nav-btn" (click)="finishExam()">Abbrechen</button>
+          <button class="nav-btn primary" (click)="submitAndNext()">
+            {{ currentIndex === examQuestions.length - 1 ? 'Prüfung abgeben' : 'Bestätigen & Weiter' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (isFinished) {
+    <div class="result-screen fade-in">
+      <div class="result-card" [class.border-failed]="isFailed">
+
+        @if (isFailed) {
+          <div class="fail-banner">🛑 NICHT BESTANDEN</div>
+          <p class="sub">Maximale Fehleranzahl (8) erreicht.</p>
+        } @else {
+          <p class="label">Ergebnis</p>
+          <h1>Prüfung beendet</h1>
+        }
+
+        <div class="score-display">
+          <span class="score-num">{{ scorePercent }}</span><span class="score-pct">%</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat stat-ok">
+            <span class="stat-val">{{ correctCount }}</span>
+            <span class="stat-key">Richtig</span>
+          </div>
+          <div class="stat stat-err">
+            <span class="stat-val">{{ wrongCount }}</span>
+            <span class="stat-key">Falsch</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="nav-btn" (click)="started = false; isFinished = false">Hauptmenü</button>
+          <button class="nav-btn primary" (click)="startexam('partial')">Neu starten</button>
+        </div>
+
+      </div>
+    </div>
+  }
+
+</div>

@@ -1,168 +1,62 @@
-<!-- ═══════════════════════════════════════════════════
-     catalog.component.html
-
-     AUFGABE: "Liste der Fragen anzeigen"
-     (vergleichbar mit der Produktliste im Buch)
-
-     BÖLÜMLER:
-     1. Sayfa başlığı
-     2. Filtre çubuğu (tip + arama)
-     3. Soru kartları listesi
-     4. Boş durum (hiç sonuç yoksa)
-════════════════════════════════════════════════════ -->
-
-<div class="ql-wrap">
-
-  <!-- 1. BAŞLIK ───────────────────────────────────── -->
-  <div class="ql-header">
-    <div class="ql-title-row">
-      <div>
-        <p class="ql-eyebrow">LPS — Fragenkatalog</p>
-        <h1 class="ql-title">Alle Fragen</h1>
-        <p class="ql-sub">
-          <!-- filteredQuestions.length: anlık sonuç sayısı -->
-          <!-- allQuestions.length:      toplam soru sayısı  -->
-          {{ filteredQuestions.length }} von {{ allQuestions.length }} Fragen
-        </p>
+<div class="catalog-wrap">
+  <div class="catalog-container">
+    
+    <header class="catalog-header">
+      <h1>Fragenkatalog</h1>
+      <p> Alle {{ catalogQuestions.length }} Fragen im Überblick</p>
+      
+      <div class="search-box">
+        <input 
+          type="text" 
+          placeholder="Frage suchen (z.B. 'ls', 'permissions', 'id')..." 
+          [(ngModel)]="searchTerm"
+          (input)="onSearch()"
+        />
       </div>
-      <!-- Lernmodus'a hızlı erişim butonu -->
-      <a class="start-btn" routerLink="/learn">Lernmodus starten →</a>
-    </div>
-  </div>
+    </header>
 
-  <!-- 2. FİLTRE ÇUBUĞU ────────────────────────────── -->
-  <!--
-    Filtre iki bölümden oluşur:
-    a) Tip filtreleme: buton grubu
-    b) Metin arama: input
+    <div class="question-list">
+      @for (q of filteredQuestions; track q.id) {
+        <div class="question-item" [class.expanded]="selectedQuestionId === q.id">
+          
+          <div class="question-summary" (click)="toggleExpand(q.id)">
+            <span class="q-id">#{{ q.id }}</span>
+            <span class="q-title-text">{{ q.text }}</span>
+            <span class="expand-icon">{{ selectedQuestionId === q.id ? '−' : '+' }}</span>
+          </div>
 
-    Her ikisi applyFilter() metodunu tetikler.
-  -->
-  <div class="ql-filters">
+          @if (selectedQuestionId === q.id) {
+            <div class="question-detail fade-in">
+              <div class="options-preview">
+                @for (opt of q.options; track opt.label) {
+                  <div class="opt-row" [class.is-correct]="q.correctAnswers?.includes(opt.label)">
+                    <span class="opt-label">{{ opt.label }}</span>
+                    <span class="opt-text">{{ opt.text }}</span>
+                    @if (q.correctAnswers?.includes(opt.label)) {
+                      <span class="check-mark">✓</span>
+                    }
+                  </div>
+                }
+                @if (q.type === 'fill-in') {
+                  <div class="opt-row is-correct">
+                    <strong>Antwort:</strong> {{ q.correctInput }}
+                  </div>
+                }
+              </div>
 
-    <!-- a) Tip butonları -->
-    <div class="filter-group">
-      <span class="filter-label">Fragentyp</span>
-      <div class="filter-btns">
-
-        <!-- "Alle" butonu -->
-        <!-- [class.active] = selectedType 'all' ise aktif stil uygula -->
-        <!-- (click) = filterByType() metodunu çağır → applyFilter() tetiklenir -->
-        <button class="fbtn"
-                [class.active]="selectedType === 'all'"
-                (click)="filterByType('all')">
-          Alle
-          <span class="fbtn-count">{{ allQuestions.length }}</span>
-        </button>
-
-        <button class="fbtn fbtn-sc"
-                [class.active]="selectedType === 'single-choice'"
-                (click)="filterByType('single-choice')">
-          Single Choice
-          <span class="fbtn-count">{{ getCount('single-choice') }}</span>
-        </button>
-
-        <button class="fbtn fbtn-mc"
-                [class.active]="selectedType === 'multiple-choice'"
-                (click)="filterByType('multiple-choice')">
-          Multiple Choice
-          <span class="fbtn-count">{{ getCount('multiple-choice') }}</span>
-        </button>
-
-        <button class="fbtn fbtn-fi"
-                [class.active]="selectedType === 'fill-in'"
-                (click)="filterByType('fill-in')">
-          Fill-in
-          <span class="fbtn-count">{{ getCount('fill-in') }}</span>
-        </button>
-
-      </div>
-    </div>
-
-    <!-- b) Arama kutusu -->
-    <!--
-      [(ngModel)] = two-way binding:
-      - Kullanıcı yazınca → searchText güncellenir
-      - searchText güncellenir → (ngModelChange) tetiklenir
-      - applyFilter() çalışır → filteredQuestions güncellenir
-      - Angular change detection → ekran yenilenir
-    -->
-    <div class="filter-group">
-      <span class="filter-label">Suche</span>
-      <input class="search-input"
-             type="text"
-             placeholder="Fragentext durchsuchen …"
-             [(ngModel)]="searchText"
-             (ngModelChange)="applyFilter()" />
-    </div>
-
-  </div>
-
-  <!-- 3. SORU LİSTESİ ─────────────────────────────── -->
-  <!--
-    @for = Angular 17+ döngüsü
-    track question.id → her elemana benzersiz id atar,
-    DOM güncelleme performansı için gerekli.
-    $index → mevcut eleman sırası (0'dan başlar)
-  -->
-  <div class="ql-list">
-    @for (q of filteredQuestions; track q.id; let i = $index) {
-
-      <!--
-        Şimdilik sadece tıklanabilir kart.
-        İleride detail component eklenirse routerLink eklenebilir.
-      -->
-      <div class="q-card">
-
-        <!-- Kart başlığı: numara + tip etiketi -->
-        <div class="q-card-header">
-          <span class="q-num"># {{ q.id }}</span>
-          <span class="q-badge"
-                [class.badge-sc]="q.type === 'single-choice'"
-                [class.badge-mc]="q.type === 'multiple-choice'"
-                [class.badge-fi]="q.type === 'fill-in'">
-            {{ getTypeLabel(q.type) }}
-          </span>
-        </div>
-
-        <!-- Soru metni (kırpılmış) -->
-        <!--
-          truncate(q.text, 140) → 140 karakterden uzunsa '…' ile keser.
-          Listelerde tüm kartların aynı yükseklikte görünmesi için önemli.
-        -->
-        <p class="q-preview">{{ truncate(q.text, 140) }}</p>
-
-        <!-- Meta bilgi: seçenek sayısı + doğru cevap sayısı -->
-        <div class="q-meta">
-          @if (q.options) {
-            <span class="meta-chip">{{ q.options.length }} Optionen</span>
-          }
-          @if (q.correctAnswers) {
-            <span class="meta-chip">
-              {{ q.correctAnswers.length }} richtige Antwort{{ q.correctAnswers.length > 1 ? 'en' : '' }}
-            </span>
-          }
-          @if (q.type === 'fill-in') {
-            <span class="meta-chip fi-chip">Texteingabe</span>
+              <div class="explanation-preview">
+                <strong>Erklärung:</strong>
+                <p>{{ q.explanation }}</p>
+              </div>
+            </div>
           }
         </div>
-
-      </div>
-    }
-
-    <!-- 4. BOŞ DURUM ──────────────────────────────── -->
-    <!--
-      @if = Angular 17+ koşullu render
-      Hiç sonuç yoksa bu blok görünür, liste görünmez.
-    -->
-    @if (filteredQuestions.length === 0) {
-      <div class="empty-state">
-        <span class="empty-icon">🔍</span>
-        <p>Keine Fragen gefunden.</p>
-        <p class="empty-sub">Suche oder Filter anpassen.</p>
-      </div>
-    }
+      } @empty {
+        <div class="no-results">
+          Keine Fragen für "{{ searchTerm }}" gefunden.
+        </div>
+      }
+    </div>
 
   </div>
-
 </div>
