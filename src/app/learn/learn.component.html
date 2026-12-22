@@ -1,0 +1,265 @@
+<!-- ════════════════════════════════════════════
+     LPS – Lernmodus Template
+     Tüm class binding'ler [class.xxx] formatında –
+     [class]="..." Angular'da base class'ı siler!
+════════════════════════════════════════════ -->
+<div class="lps-wrap">
+
+  <!-- ══════════════════════════
+       1. STARTBILDSCHIRM
+  ══════════════════════════ -->
+  @if (!started && !isFinished) {
+    <div class="start-screen">
+      <div class="start-header">
+        <p class="label">Lernmodus</p>
+        <h1>Welchen Bereich<br>möchtest du üben?</h1>
+        <p class="sub">Wähle einen Fragentyp aus, um eine Lernsitzung zu starten.</p>
+      </div>
+
+      <div class="mode-list">
+        <button class="mode-item" (click)="start()">
+          <div class="mode-left">
+            <span class="mode-title">Alle Fragen</span>
+            <span class="mode-desc">Single Choice, Multiple Choice und Fill-in gemischt</span>
+          </div>
+          <div class="mode-right">
+            <span class="mode-count">{{ totalCount }}</span>
+            <span class="mode-arrow">›</span>
+          </div>
+        </button>
+
+        <button class="mode-item" (click)="start('single-choice')">
+          <div class="mode-left">
+            <span class="mode-title">Single Choice</span>
+            <span class="mode-desc">Eine richtige Antwort aus mehreren Optionen</span>
+          </div>
+          <div class="mode-right">
+            <span class="mode-count">{{ scCount }}</span>
+            <span class="mode-arrow">›</span>
+          </div>
+        </button>
+
+        <button class="mode-item" (click)="start('multiple-choice')">
+          <div class="mode-left">
+            <span class="mode-title">Multiple Choice</span>
+            <span class="mode-desc">Mehrere richtige Antworten möglich</span>
+          </div>
+          <div class="mode-right">
+            <span class="mode-count">{{ mcCount }}</span>
+            <span class="mode-arrow">›</span>
+          </div>
+        </button>
+
+        <button class="mode-item" (click)="start('fill-in')">
+          <div class="mode-left">
+            <span class="mode-title">Fill-in</span>
+            <span class="mode-desc">Antwort selbst eintippen</span>
+          </div>
+          <div class="mode-right">
+            <span class="mode-count">{{ fiCount }}</span>
+            <span class="mode-arrow">›</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- ══════════════════════════
+       2. FRAGENANZEIGE
+  ══════════════════════════ -->
+  @if (started && !isFinished && currentQuestion) {
+    <div class="question-screen">
+
+      <!-- Kopfzeile -->
+      <header class="q-header">
+        <button class="back-btn" (click)="started = false">
+          ← Abbrechen
+        </button>
+        <span class="q-pos">{{ currentIndex + 1 }} / {{ sessionQuestions.length }}</span>
+      </header>
+
+      <!-- Fortschrittsbalken -->
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="progressPercent"></div>
+      </div>
+
+      <div class="q-card">
+
+        <!-- Typ-Badge -->
+        <div class="q-meta">
+          <span class="type-tag"
+                [class.tag-sc]="currentQuestion.type === 'single-choice'"
+                [class.tag-mc]="currentQuestion.type === 'multiple-choice'"
+                [class.tag-fi]="currentQuestion.type === 'fill-in'">
+            @if (currentQuestion.type === 'single-choice')  { Single Choice }
+            @if (currentQuestion.type === 'multiple-choice') { Multiple Choice }
+            @if (currentQuestion.type === 'fill-in')         { Fill-in }
+          </span>
+
+          @if (currentQuestion.type === 'multiple-choice' && !answered) {
+            <span class="hint">Mehrere Antworten möglich</span>
+          }
+        </div>
+
+        <!-- Frage -->
+        <h2 class="q-text">{{ currentQuestion.text }}</h2>
+
+        <!-- ── SC / MC Optionen ── -->
+        @if (currentQuestion.type !== 'fill-in') {
+          <div class="options">
+            @for (opt of currentQuestion.options; track opt.label) {
+              <button
+                class="option"
+                [class.opt-selected]="!answered && isOptionSelected(opt.label)"
+                [class.opt-correct]="answered && isCorrectAnswer(opt.label)"
+                [class.opt-wrong]="answered && isOptionSelected(opt.label) && !isCorrectAnswer(opt.label)"
+                [class.opt-missed]="answered && !isOptionSelected(opt.label) && isCorrectAnswer(opt.label)"
+                [class.opt-show]="showSolution && !answered && isCorrectAnswer(opt.label)"
+                [disabled]="answered"
+                (click)="onSelectOption(opt.label)">
+
+                <span class="opt-label">{{ opt.label }}</span>
+                <span class="opt-text">{{ opt.text }}</span>
+
+                @if (answered && isCorrectAnswer(opt.label)) {
+                  <span class="opt-mark correct-mark">&#10003;</span>
+                }
+                @if (answered && isOptionSelected(opt.label) && !isCorrectAnswer(opt.label)) {
+                  <span class="opt-mark wrong-mark">&#10007;</span>
+                }
+              </button>
+            }
+          </div>
+
+          <!-- MC Bestätigen -->
+          @if (currentQuestion.type === 'multiple-choice' && !answered) {
+            <button class="confirm-btn" [disabled]="!canConfirmMC" (click)="confirmMultipleChoice()">
+              Antwort überprüfen
+            </button>
+          }
+        }
+
+        <!-- ── Fill-in Eingabe ── -->
+        @if (currentQuestion.type === 'fill-in') {
+          <div class="fill-area">
+            <input
+              class="fill-input"
+              [class.fill-correct]="answered && isFillCorrect()"
+              [class.fill-wrong]="answered && !isFillCorrect()"
+              type="text"
+              placeholder="Antwort eintippen …"
+              [(ngModel)]="currentFillInput"
+              [disabled]="answered"
+              (keydown.enter)="confirmFillIn()" />
+
+            @if (!answered) {
+              <button class="confirm-btn" [disabled]="!canConfirmFill" (click)="confirmFillIn()">
+                Überprüfen
+              </button>
+            }
+
+            @if (answered) {
+              <p class="fill-result"
+                 [class.fill-result-ok]="isFillCorrect()"
+                 [class.fill-result-err]="!isFillCorrect()">
+                @if (isFillCorrect()) {
+                  Richtig!
+                } @else {
+                  Falsch. Korrekte Antwort: <strong>{{ currentQuestion.correctInput }}</strong>
+                }
+              </p>
+            }
+          </div>
+        }
+
+        <!-- ══ Lernmodus: Lösung anzeigen ══
+             PDF-Philosophie: Benutzer kann Lösung VOR der Antwort sehen,
+             um falsches Wissen zu vermeiden. -->
+        @if (!answered && !showSolution) {
+          <button class="solution-btn" (click)="revealSolution()">
+            Lösung anzeigen
+          </button>
+        }
+
+        <!-- Erklärung -->
+        @if (showSolution) {
+          <div class="explanation">
+            <p class="exp-label">Erklärung</p>
+            <p class="exp-text">{{ currentQuestion.explanation }}</p>
+          </div>
+        }
+
+        <!-- Navigation -->
+        <div class="q-nav">
+          <button class="nav-btn"
+                  (click)="goFirst()"
+                  [disabled]="currentIndex === 0">
+                  Erste
+                </button>
+          <button class="nav-btn" (click)="prev()" [disabled]="currentIndex === 0">
+            Zurück
+          </button>
+
+          @if (currentIndex === sessionQuestions.length - 1) {
+            <button class="nav-btn primary" (click)="finishSession()">
+              Ergebnis anzeigen
+            </button>
+          } @else {
+            <button class="nav-btn primary" (click)="next()">
+              Weiter
+            </button>
+          }
+          <button class="nav-btn"
+                  (click)="goLast()"
+                  [disabled]="currentIndex === sessionQuestions.length - 1">
+                Letzte
+          </button>
+        </div>
+
+      </div>
+    </div>
+  }
+
+  <!-- ══════════════════════════
+       3. ERGEBNIS
+  ══════════════════════════ -->
+  @if (isFinished) {
+    <div class="result-screen">
+      <div class="result-card">
+        <p class="result-label">Ergebnis</p>
+        <div class="score-display">
+          <span class="score-num">{{ scorePercent }}</span>
+          <span class="score-pct">%</span>
+        </div>
+        <p class="score-caption">
+          {{ correctCount }} von {{ sessionQuestions.length }} Fragen richtig
+        </p>
+
+        <div class="stats">
+          <div class="stat stat-ok">
+            <span class="stat-val">{{ correctCount }}</span>
+            <span class="stat-key">Richtig</span>
+          </div>
+          <div class="stat stat-err">
+            <span class="stat-val">{{ wrongCount }}</span>
+            <span class="stat-key">Falsch</span>
+          </div>
+          <div class="stat stat-skip">
+            <span class="stat-val">{{ skippedCount }}</span>
+            <span class="stat-key">Übersprungen</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="nav-btn" (click)="started = false; isFinished = false">
+            Hauptmenü
+          </button>
+          <button class="nav-btn primary" (click)="start()">
+            Nochmal
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+</div>

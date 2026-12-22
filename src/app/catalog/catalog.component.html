@@ -1,0 +1,62 @@
+<div class="catalog-wrap">
+  <div class="catalog-container">
+    
+    <header class="catalog-header">
+      <h1>Fragenkatalog</h1>
+      <p> Alle {{ catalogQuestions.length }} Fragen im Überblick</p>
+      
+      <div class="search-box">
+        <input 
+          type="text" 
+          placeholder="Frage suchen (z.B. 'ls', 'permissions', 'id')..." 
+          [(ngModel)]="searchTerm"
+          (input)="onSearch()"
+        />
+      </div>
+    </header>
+
+    <div class="question-list">
+      @for (q of filteredQuestions; track q.id) {
+        <div class="question-item" [class.expanded]="selectedQuestionId === q.id">
+          
+          <div class="question-summary" (click)="toggleExpand(q.id)">
+            <span class="q-id">#{{ q.id }}</span>
+            <span class="q-title-text">{{ q.text }}</span>
+            <span class="expand-icon">{{ selectedQuestionId === q.id ? '−' : '+' }}</span>
+          </div>
+
+          @if (selectedQuestionId === q.id) {
+            <div class="question-detail fade-in">
+              <div class="options-preview">
+                @for (opt of q.options; track opt.label) {
+                  <div class="opt-row" [class.is-correct]="q.correctAnswers?.includes(opt.label)">
+                    <span class="opt-label">{{ opt.label }}</span>
+                    <span class="opt-text">{{ opt.text }}</span>
+                    @if (q.correctAnswers?.includes(opt.label)) {
+                      <span class="check-mark">✓</span>
+                    }
+                  </div>
+                }
+                @if (q.type === 'fill-in') {
+                  <div class="opt-row is-correct">
+                    <strong>Antwort:</strong> {{ q.correctInput }}
+                  </div>
+                }
+              </div>
+
+              <div class="explanation-preview">
+                <strong>Erklärung:</strong>
+                <p>{{ q.explanation }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      } @empty {
+        <div class="no-results">
+          Keine Fragen für "{{ searchTerm }}" gefunden.
+        </div>
+      }
+    </div>
+
+  </div>
+</div>
